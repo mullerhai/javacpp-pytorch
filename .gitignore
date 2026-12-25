@@ -1,8 +1,6 @@
 target/
 **/target/**
 **/build/
-**/out/
-samples/out/
 **/cppbuild/**
 downloads/
 *.class
