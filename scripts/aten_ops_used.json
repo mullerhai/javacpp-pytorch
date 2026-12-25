@@ -1,0 +1,9511 @@
+{
+ "layer_ops": {
+  "AdaptiveAvgPool1dImpl": [
+   "aten::adaptive_avg_pool1d"
+  ],
+  "AvgPool1dImpl": [
+   "aten::avg_pool1d"
+  ],
+  "BatchNormImpl": [
+   "aten::add_",
+   "aten::batch_norm"
+  ],
+  "DropoutImpl": [
+   "aten::dropout"
+  ],
+  "ELUImpl": [
+   "aten::elu"
+  ],
+  "EmbeddingBagImpl": [
+   "aten::ScalarImplicit",
+   "aten::arange",
+   "aten::embedding_bag",
+   "aten::numel",
+   "aten::reshape",
+   "aten::size"
+  ],
+  "EmbeddingImpl": [
+   "aten::embedding"
+  ],
+  "FlattenImpl": [
+   "aten::flatten"
+  ],
+  "GELUImpl": [
+   "aten::gelu"
+  ],
+  "GRUImpl": [
+   "aten::Int",
+   "aten::gru",
+   "aten::size",
+   "aten::squeeze",
+   "aten::unsqueeze",
+   "aten::zeros"
+  ],
+  "GroupNormImpl": [
+   "aten::group_norm"
+  ],
+  "HardsigmoidImpl": [
+   "aten::hardsigmoid"
+  ],
+  "HardswishImpl": [
+   "aten::hardswish"
+  ],
+  "InstanceNormImpl": [
+   "aten::instance_norm",
+   "aten::squeeze",
+   "aten::unsqueeze"
+  ],
+  "LSTMImpl": [
+   "aten::Int",
+   "aten::lstm",
+   "aten::size",
+   "aten::squeeze",
+   "aten::unsqueeze",
+   "aten::zeros"
+  ],
+  "LayerNormImpl": [
+   "aten::layer_norm"
+  ],
+  "LeakyReLUImpl": [
+   "aten::leaky_relu"
+  ],
+  "LinearImpl": [
+   "aten::linear"
+  ],
+  "MaxPool1dImpl": [
+   "aten::max_pool1d"
+  ],
+  "PReLUImpl": [
+   "aten::prelu"
+  ],
+  "RNNImpl": [
+   "aten::Int",
+   "aten::rnn_tanh",
+   "aten::size",
+   "aten::squeeze",
+   "aten::unsqueeze",
+   "aten::zeros"
+  ],
+  "ReLUImpl": [
+   "aten::relu"
+  ],
+  "SiLUImpl": [
+   "aten::silu"
+  ],
+  "SigmoidImpl": [
+   "aten::sigmoid"
+  ],
+  "SoftplusImpl": [
+   "aten::softplus"
+  ],
+  "TanhImpl": [
+   "aten::tanh"
+  ]
+ },
+ "nn_layers": {
+  "BCEWithLogitsLossImpl": 4,
+  "Conv1dImpl": 40,
+  "Conv2dImpl": 4,
+  "DropoutImpl": 250,
+  "EmbeddingImpl": 307,
+  "GRUCellImpl": 4,
+  "GRUImpl": 14,
+  "GruImpl": 1,
+  "LSTMImpl": 37,
+  "LayerNormImpl": 201,
+  "LinearImpl": 624,
+  "ModuleDictImpl": 8,
+  "ModuleListImpl": 82,
+  "ReLUImpl": 49,
+  "SequentialImpl": 26,
+  "TanhImpl": 8,
+  "TransformerEncoderImpl": 15,
+  "container": 21
+ },
+ "ops": {
+  "aten::Int": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "a",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "Tensor",
+     "return_types": [
+      "int"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Bool",
+       "name": "a",
+       "type": "bool"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "bool",
+     "return_types": [
+      "int"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "int"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "int"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Str",
+       "name": "a",
+       "type": "str"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "str",
+     "return_types": [
+      "int"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "a",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "Tensor",
+    "return_types": [
+     "int"
+    ]
+   },
+   "count": 3
+  },
+  "aten::ScalarImplicit": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "a",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "number"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "a",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "number"
+    ]
+   },
+   "count": 1
+  },
+  "aten::adaptive_avg_pool1d": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "IntList",
+       "name": "output_size",
+       "type": "List[int]"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "IntList",
+       "name": "output_size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "IntList",
+      "name": "output_size",
+      "type": "List[int]"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::add_": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "alpha",
+       "type": "number"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Tensor",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "other",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "alpha",
+       "type": "number"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "List",
+       "name": "self",
+       "type": "List[t]"
+      },
+      {
+       "kind": "List",
+       "name": "b",
+       "type": "List[t]"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "t",
+     "return_types": [
+      "List[t]"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "other",
+      "type": "Tensor"
+     },
+     {
+      "default": "1",
+      "has_default": true,
+      "kind": "Other",
+      "name": "alpha",
+      "type": "number"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "Tensor",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::amax": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "IntList",
+       "name": "dim",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Bool",
+       "name": "keepdim",
+       "type": "bool"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "IntList",
+       "name": "dim",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Bool",
+       "name": "keepdim",
+       "type": "bool"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "[]",
+      "has_default": true,
+      "kind": "IntList",
+      "name": "dim",
+      "type": "List[int]"
+     },
+     {
+      "default": "False",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "keepdim",
+      "type": "bool"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 2
+  },
+  "aten::arange": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "end",
+       "type": "number"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "start",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "end",
+       "type": "number"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "start",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "start",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "end",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "step",
+       "type": "number"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 7,
+     "num_returns": 1,
+     "overload": "start_step",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "start",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "end",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "step",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "start_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "end",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Other",
+      "name": "end",
+      "type": "number"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "layout",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "pin_memory",
+      "type": "Optional[bool]"
+     }
+    ],
+    "num_args": 5,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 16
+  },
+  "aten::avg_pool1d": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "IntList",
+       "name": "kernel_size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "IntList",
+       "name": "stride",
+       "type": "List[int]"
+      },
+      {
+       "kind": "IntList",
+       "name": "padding",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Bool",
+       "name": "ceil_mode",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "count_include_pad",
+       "type": "bool"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "IntList",
+       "name": "kernel_size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "IntList",
+       "name": "stride",
+       "type": "List[int]"
+      },
+      {
+       "kind": "IntList",
+       "name": "padding",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Bool",
+       "name": "ceil_mode",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "count_include_pad",
+       "type": "bool"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 7,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "IntList",
+      "name": "kernel_size",
+      "type": "List[int]"
+     },
+     {
+      "default": "[]",
+      "has_default": true,
+      "kind": "IntList",
+      "name": "stride",
+      "type": "List[int]"
+     },
+     {
+      "default": "[0]",
+      "has_default": true,
+      "kind": "IntList",
+      "name": "padding",
+      "type": "List[int]"
+     },
+     {
+      "default": "False",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "ceil_mode",
+      "type": "bool"
+     },
+     {
+      "default": "True",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "count_include_pad",
+      "type": "bool"
+     }
+    ],
+    "num_args": 6,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::batch_norm": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "input",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "weight",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Optional",
+       "name": "bias",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Optional",
+       "name": "running_mean",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Optional",
+       "name": "running_var",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Bool",
+       "name": "training",
+       "type": "bool"
+      },
+      {
+       "kind": "Float",
+       "name": "momentum",
+       "type": "float"
+      },
+      {
+       "kind": "Float",
+       "name": "eps",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "cudnn_enabled",
+       "type": "bool"
+      }
+     ],
+     "num_args": 9,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "input",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Optional",
+      "name": "weight",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Optional",
+      "name": "bias",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Optional",
+      "name": "running_mean",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Optional",
+      "name": "running_var",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "training",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Float",
+      "name": "momentum",
+      "type": "float"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Float",
+      "name": "eps",
+      "type": "float"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "cudnn_enabled",
+      "type": "bool"
+     }
+    ],
+    "num_args": 9,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::bmm": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "mat2",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "mat2",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "mat2",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "out_dtype",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "dtype_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "mat2",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "out_dtype",
+       "type": "int"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "dtype",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "mat2",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 3
+  },
+  "aten::cat": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "TensorList",
+       "name": "tensors",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "TensorList",
+       "name": "tensors",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "TensorList",
+      "name": "tensors",
+      "type": "List[Tensor]"
+     },
+     {
+      "default": "0",
+      "has_default": true,
+      "kind": "Int",
+      "name": "dim",
+      "type": "int"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 118
+  },
+  "aten::clamp": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "min",
+       "type": "Optional[number]"
+      },
+      {
+       "kind": "Optional",
+       "name": "max",
+       "type": "Optional[number]"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "min",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Optional",
+       "name": "max",
+       "type": "Optional[Tensor]"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Tensor",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "min",
+       "type": "Optional[number]"
+      },
+      {
+       "kind": "Optional",
+       "name": "max",
+       "type": "Optional[number]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "min",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Optional",
+       "name": "max",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "Tensor_out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "min",
+      "type": "Optional[number]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "max",
+      "type": "Optional[number]"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 2
+  },
+  "aten::constant_": {
+   "all_overloads": [],
+   "aten": null,
+   "count": 2
+  },
+  "aten::dropout": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "input",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Float",
+       "name": "p",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "train",
+       "type": "bool"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "input",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Float",
+      "name": "p",
+      "type": "float"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "train",
+      "type": "bool"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 13
+  },
+  "aten::elu": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "alpha",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "scale",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "input_scale",
+       "type": "number"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "alpha",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "scale",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "input_scale",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "1",
+      "has_default": true,
+      "kind": "Other",
+      "name": "alpha",
+      "type": "number"
+     },
+     {
+      "default": "1",
+      "has_default": true,
+      "kind": "Other",
+      "name": "scale",
+      "type": "number"
+     },
+     {
+      "default": "1",
+      "has_default": true,
+      "kind": "Other",
+      "name": "input_scale",
+      "type": "number"
+     }
+    ],
+    "num_args": 4,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 3
+  },
+  "aten::embedding": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "weight",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "indices",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "padding_idx",
+       "type": "int"
+      },
+      {
+       "kind": "Bool",
+       "name": "scale_grad_by_freq",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "sparse",
+       "type": "bool"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "weight",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "indices",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "padding_idx",
+       "type": "int"
+      },
+      {
+       "kind": "Bool",
+       "name": "scale_grad_by_freq",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "sparse",
+       "type": "bool"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "weight",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "indices",
+      "type": "Tensor"
+     },
+     {
+      "default": "-1",
+      "has_default": true,
+      "kind": "Int",
+      "name": "padding_idx",
+      "type": "int"
+     },
+     {
+      "default": "False",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "scale_grad_by_freq",
+      "type": "bool"
+     },
+     {
+      "default": "False",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "sparse",
+      "type": "bool"
+     }
+    ],
+    "num_args": 5,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::embedding_bag": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "weight",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "indices",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "offsets",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Bool",
+       "name": "scale_grad_by_freq",
+       "type": "bool"
+      },
+      {
+       "kind": "Int",
+       "name": "mode",
+       "type": "int"
+      },
+      {
+       "kind": "Bool",
+       "name": "sparse",
+       "type": "bool"
+      },
+      {
+       "kind": "Optional",
+       "name": "per_sample_weights",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Bool",
+       "name": "include_last_offset",
+       "type": "bool"
+      }
+     ],
+     "num_args": 8,
+     "num_returns": 4,
+     "overload": "",
+     "return_types": [
+      "Tensor",
+      "Tensor",
+      "Tensor",
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "weight",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "indices",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "offsets",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Bool",
+       "name": "scale_grad_by_freq",
+       "type": "bool"
+      },
+      {
+       "kind": "Int",
+       "name": "mode",
+       "type": "int"
+      },
+      {
+       "kind": "Bool",
+       "name": "sparse",
+       "type": "bool"
+      },
+      {
+       "kind": "Optional",
+       "name": "per_sample_weights",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Bool",
+       "name": "include_last_offset",
+       "type": "bool"
+      },
+      {
+       "kind": "Optional",
+       "name": "padding_idx",
+       "type": "Optional[int]"
+      }
+     ],
+     "num_args": 9,
+     "num_returns": 4,
+     "overload": "padding_idx",
+     "return_types": [
+      "Tensor",
+      "Tensor",
+      "Tensor",
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "weight",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "indices",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "offsets",
+      "type": "Tensor"
+     },
+     {
+      "default": "False",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "scale_grad_by_freq",
+      "type": "bool"
+     },
+     {
+      "default": "0",
+      "has_default": true,
+      "kind": "Int",
+      "name": "mode",
+      "type": "int"
+     },
+     {
+      "default": "False",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "sparse",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "per_sample_weights",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": "False",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "include_last_offset",
+      "type": "bool"
+     }
+    ],
+    "num_args": 8,
+    "num_returns": 4,
+    "overload": "",
+    "return_types": [
+     "Tensor",
+     "Tensor",
+     "Tensor",
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::exp": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "number"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 6
+  },
+  "aten::expm1": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "number"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 2
+  },
+  "aten::eye": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "n",
+       "type": "int"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "n",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "m",
+       "type": "int"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "m",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "n",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "n",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "m",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "m_out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Int",
+      "name": "n",
+      "type": "int"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "layout",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "pin_memory",
+      "type": "Optional[bool]"
+     }
+    ],
+    "num_args": 5,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::flatten": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "start_dim",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "end_dim",
+       "type": "int"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "using_ints",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "0",
+      "has_default": true,
+      "kind": "Int",
+      "name": "start_dim",
+      "type": "int"
+     },
+     {
+      "default": "-1",
+      "has_default": true,
+      "kind": "Int",
+      "name": "end_dim",
+      "type": "int"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "using_ints",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::full": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Other",
+       "name": "fill_value",
+       "type": "number"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Other",
+       "name": "fill_value",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "IntList",
+      "name": "size",
+      "type": "List[int]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Other",
+      "name": "fill_value",
+      "type": "number"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "layout",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "pin_memory",
+      "type": "Optional[bool]"
+     }
+    ],
+    "num_args": 6,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 4
+  },
+  "aten::full_like": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "fill_value",
+       "type": "number"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      },
+      {
+       "kind": "Optional",
+       "name": "memory_format",
+       "type": "Optional[int]"
+      }
+     ],
+     "num_args": 7,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "fill_value",
+       "type": "number"
+      },
+      {
+       "kind": "Optional",
+       "name": "memory_format",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Other",
+      "name": "fill_value",
+      "type": "number"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "layout",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "pin_memory",
+      "type": "Optional[bool]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "memory_format",
+      "type": "Optional[int]"
+     }
+    ],
+    "num_args": 7,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 3
+  },
+  "aten::gather": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "index",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Bool",
+       "name": "sparse_grad",
+       "type": "bool"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "index",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Bool",
+       "name": "sparse_grad",
+       "type": "bool"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Int",
+      "name": "dim",
+      "type": "int"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "index",
+      "type": "Tensor"
+     },
+     {
+      "default": "False",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "sparse_grad",
+      "type": "bool"
+     }
+    ],
+    "num_args": 4,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::gelu": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Str",
+       "name": "approximate",
+       "type": "str"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Str",
+       "name": "approximate",
+       "type": "str"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "none",
+      "has_default": true,
+      "kind": "Str",
+      "name": "approximate",
+      "type": "str"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::group_norm": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "input",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "num_groups",
+       "type": "int"
+      },
+      {
+       "kind": "Optional",
+       "name": "weight",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Optional",
+       "name": "bias",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Float",
+       "name": "eps",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "cudnn_enabled",
+       "type": "bool"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "input",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Int",
+      "name": "num_groups",
+      "type": "int"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "weight",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "bias",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": "1e-05",
+      "has_default": true,
+      "kind": "Float",
+      "name": "eps",
+      "type": "float"
+     },
+     {
+      "default": "True",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "cudnn_enabled",
+      "type": "bool"
+     }
+    ],
+    "num_args": 6,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::gru": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "input",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "hx",
+       "type": "Tensor"
+      },
+      {
+       "kind": "TensorList",
+       "name": "params",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "Bool",
+       "name": "has_biases",
+       "type": "bool"
+      },
+      {
+       "kind": "Int",
+       "name": "num_layers",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "dropout",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "train",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "bidirectional",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "batch_first",
+       "type": "bool"
+      }
+     ],
+     "num_args": 9,
+     "num_returns": 2,
+     "overload": "input",
+     "return_types": [
+      "Tensor",
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "data",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "batch_sizes",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "hx",
+       "type": "Tensor"
+      },
+      {
+       "kind": "TensorList",
+       "name": "params",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "Bool",
+       "name": "has_biases",
+       "type": "bool"
+      },
+      {
+       "kind": "Int",
+       "name": "num_layers",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "dropout",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "train",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "bidirectional",
+       "type": "bool"
+      }
+     ],
+     "num_args": 9,
+     "num_returns": 2,
+     "overload": "data",
+     "return_types": [
+      "Tensor",
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "input",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "hx",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "TensorList",
+      "name": "params",
+      "type": "List[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "has_biases",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Int",
+      "name": "num_layers",
+      "type": "int"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Float",
+      "name": "dropout",
+      "type": "float"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "train",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "bidirectional",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "batch_first",
+      "type": "bool"
+     }
+    ],
+    "num_args": 9,
+    "num_returns": 2,
+    "overload": "input",
+    "return_types": [
+     "Tensor",
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::hardsigmoid": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::hardswish": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::instance_norm": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "input",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "weight",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Optional",
+       "name": "bias",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Optional",
+       "name": "running_mean",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Optional",
+       "name": "running_var",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Bool",
+       "name": "use_input_stats",
+       "type": "bool"
+      },
+      {
+       "kind": "Float",
+       "name": "momentum",
+       "type": "float"
+      },
+      {
+       "kind": "Float",
+       "name": "eps",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "cudnn_enabled",
+       "type": "bool"
+      }
+     ],
+     "num_args": 9,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "input",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Optional",
+      "name": "weight",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Optional",
+      "name": "bias",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Optional",
+      "name": "running_mean",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Optional",
+      "name": "running_var",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "use_input_stats",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Float",
+      "name": "momentum",
+      "type": "float"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Float",
+      "name": "eps",
+      "type": "float"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "cudnn_enabled",
+      "type": "bool"
+     }
+    ],
+    "num_args": 9,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::l1_loss": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "target",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "reduction",
+       "type": "int"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "target",
+      "type": "Tensor"
+     },
+     {
+      "default": "1",
+      "has_default": true,
+      "kind": "Int",
+      "name": "reduction",
+      "type": "int"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::layer_norm": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "input",
+       "type": "Tensor"
+      },
+      {
+       "kind": "IntList",
+       "name": "normalized_shape",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "weight",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Optional",
+       "name": "bias",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Float",
+       "name": "eps",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "cudnn_enable",
+       "type": "bool"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "input",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "IntList",
+      "name": "normalized_shape",
+      "type": "List[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "weight",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "bias",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": "1e-05",
+      "has_default": true,
+      "kind": "Float",
+      "name": "eps",
+      "type": "float"
+     },
+     {
+      "default": "True",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "cudnn_enable",
+      "type": "bool"
+     }
+    ],
+    "num_args": 6,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::leaky_relu": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "negative_slope",
+       "type": "number"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "negative_slope",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "0.01",
+      "has_default": true,
+      "kind": "Other",
+      "name": "negative_slope",
+      "type": "number"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::linear": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "input",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "weight",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "bias",
+       "type": "Optional[Tensor]"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "input",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "weight",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "bias",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "input",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "weight",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "bias",
+      "type": "Optional[Tensor]"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 3
+  },
+  "aten::log": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "number"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex_complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex_int",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex_float",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "number"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Scalar_Scalar",
+     "return_types": [
+      "float"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 3
+  },
+  "aten::log1p": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "number"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 2
+  },
+  "aten::log_softmax": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "int_out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Int",
+      "name": "dim",
+      "type": "int"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "int",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 5
+  },
+  "aten::logical_not": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::lstm": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "input",
+       "type": "Tensor"
+      },
+      {
+       "kind": "TensorList",
+       "name": "hx",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "TensorList",
+       "name": "params",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "Bool",
+       "name": "has_biases",
+       "type": "bool"
+      },
+      {
+       "kind": "Int",
+       "name": "num_layers",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "dropout",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "train",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "bidirectional",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "batch_first",
+       "type": "bool"
+      }
+     ],
+     "num_args": 9,
+     "num_returns": 3,
+     "overload": "input",
+     "return_types": [
+      "Tensor",
+      "Tensor",
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "data",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "batch_sizes",
+       "type": "Tensor"
+      },
+      {
+       "kind": "TensorList",
+       "name": "hx",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "TensorList",
+       "name": "params",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "Bool",
+       "name": "has_biases",
+       "type": "bool"
+      },
+      {
+       "kind": "Int",
+       "name": "num_layers",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "dropout",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "train",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "bidirectional",
+       "type": "bool"
+      }
+     ],
+     "num_args": 9,
+     "num_returns": 3,
+     "overload": "data",
+     "return_types": [
+      "Tensor",
+      "Tensor",
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "input",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "TensorList",
+      "name": "hx",
+      "type": "List[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "TensorList",
+      "name": "params",
+      "type": "List[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "has_biases",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Int",
+      "name": "num_layers",
+      "type": "int"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Float",
+      "name": "dropout",
+      "type": "float"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "train",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "bidirectional",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "batch_first",
+      "type": "bool"
+     }
+    ],
+    "num_args": 9,
+    "num_returns": 3,
+    "overload": "input",
+    "return_types": [
+     "Tensor",
+     "Tensor",
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::matmul": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "other",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 56
+  },
+  "aten::max": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "other",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      },
+      {
+       "kind": "Bool",
+       "name": "keepdim",
+       "type": "bool"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 2,
+     "overload": "dim",
+     "return_types": [
+      "Tensor",
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      },
+      {
+       "kind": "Bool",
+       "name": "keepdim",
+       "type": "bool"
+      },
+      {
+       "kind": "Tensor",
+       "name": "max",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "max_values",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 2,
+     "overload": "dim_max",
+     "return_types": [
+      "Tensor",
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "unary_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 3
+  },
+  "aten::max_pool1d": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "IntList",
+       "name": "kernel_size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "IntList",
+       "name": "stride",
+       "type": "List[int]"
+      },
+      {
+       "kind": "IntList",
+       "name": "padding",
+       "type": "List[int]"
+      },
+      {
+       "kind": "IntList",
+       "name": "dilation",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Bool",
+       "name": "ceil_mode",
+       "type": "bool"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "IntList",
+      "name": "kernel_size",
+      "type": "List[int]"
+     },
+     {
+      "default": "[]",
+      "has_default": true,
+      "kind": "IntList",
+      "name": "stride",
+      "type": "List[int]"
+     },
+     {
+      "default": "[0]",
+      "has_default": true,
+      "kind": "IntList",
+      "name": "padding",
+      "type": "List[int]"
+     },
+     {
+      "default": "[1]",
+      "has_default": true,
+      "kind": "IntList",
+      "name": "dilation",
+      "type": "List[int]"
+     },
+     {
+      "default": "False",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "ceil_mode",
+      "type": "bool"
+     }
+    ],
+    "num_args": 6,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::mm": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "mat2",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "mat2",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "mat2",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "out_dtype",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "dtype_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "mat2",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "out_dtype",
+       "type": "int"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "dtype",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "mat2",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::mse_loss": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "target",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "reduction",
+       "type": "int"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "target",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "reduction",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "target",
+      "type": "Tensor"
+     },
+     {
+      "default": "1",
+      "has_default": true,
+      "kind": "Int",
+      "name": "reduction",
+      "type": "int"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 3
+  },
+  "aten::mul": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Tensor",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "other",
+       "type": "number"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "other",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Scalar_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "List",
+       "name": "l",
+       "type": "List[t]"
+      },
+      {
+       "kind": "Int",
+       "name": "n",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "left_t",
+     "return_types": [
+      "List[t]"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "n",
+       "type": "int"
+      },
+      {
+       "kind": "List",
+       "name": "l",
+       "type": "List[t]"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "right_",
+     "return_types": [
+      "List[t]"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "int"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex_int",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex_float",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "number"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "number"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "other",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "Tensor",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 13
+  },
+  "aten::ne": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Tensor",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "other",
+       "type": "number"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "other",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Scalar_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Tensor_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "a",
+       "type": "List[int]"
+      },
+      {
+       "kind": "IntList",
+       "name": "b",
+       "type": "List[int]"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_list",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Device",
+       "name": "a",
+       "type": "Device"
+      },
+      {
+       "kind": "Device",
+       "name": "b",
+       "type": "Device"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "device",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Bool",
+       "name": "a",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "b",
+       "type": "bool"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "bool",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "AnyEnumType"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "AnyEnumType"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "enum",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_float",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_int",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_complex",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex_float",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "number"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Str",
+       "name": "a",
+       "type": "str"
+      },
+      {
+       "kind": "Str",
+       "name": "b",
+       "type": "str"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "str",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "FloatList",
+       "name": "a",
+       "type": "List[float]"
+      },
+      {
+       "kind": "FloatList",
+       "name": "b",
+       "type": "List[float]"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_list",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "TensorList",
+       "name": "a",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "TensorList",
+       "name": "b",
+       "type": "List[Tensor]"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Tensor_list",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "BoolList",
+       "name": "a",
+       "type": "List[bool]"
+      },
+      {
+       "kind": "BoolList",
+       "name": "b",
+       "type": "List[bool]"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "bool_list",
+     "return_types": [
+      "bool"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "List",
+       "name": "a",
+       "type": "List[str]"
+      },
+      {
+       "kind": "List",
+       "name": "b",
+       "type": "List[str]"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "str_list",
+     "return_types": [
+      "bool"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "other",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "Tensor",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::nll_loss": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "target",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "weight",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Int",
+       "name": "reduction",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "ignore_index",
+       "type": "int"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "target",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "weight",
+       "type": "Optional[Tensor]"
+      },
+      {
+       "kind": "Int",
+       "name": "reduction",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "ignore_index",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "target",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "weight",
+      "type": "Optional[Tensor]"
+     },
+     {
+      "default": "1",
+      "has_default": true,
+      "kind": "Int",
+      "name": "reduction",
+      "type": "int"
+     },
+     {
+      "default": "-100",
+      "has_default": true,
+      "kind": "Int",
+      "name": "ignore_index",
+      "type": "int"
+     }
+    ],
+    "num_args": 5,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::norm": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "p",
+       "type": "number"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "p",
+       "type": "Optional[number]"
+      },
+      {
+       "kind": "IntList",
+       "name": "dim",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Bool",
+       "name": "keepdim",
+       "type": "bool"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "ScalarOpt_dim",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "p",
+       "type": "Optional[number]"
+      },
+      {
+       "kind": "IntList",
+       "name": "dim",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Bool",
+       "name": "keepdim",
+       "type": "bool"
+      },
+      {
+       "kind": "Int",
+       "name": "dtype",
+       "type": "int"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "ScalarOpt_dim_dtype",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "p",
+       "type": "Optional[number]"
+      },
+      {
+       "kind": "IntList",
+       "name": "dim",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Bool",
+       "name": "keepdim",
+       "type": "bool"
+      },
+      {
+       "kind": "Int",
+       "name": "dtype",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "dtype_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "p",
+       "type": "Optional[number]"
+      },
+      {
+       "kind": "IntList",
+       "name": "dim",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Bool",
+       "name": "keepdim",
+       "type": "bool"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "p",
+       "type": "Optional[number]"
+      },
+      {
+       "kind": "Int",
+       "name": "dtype",
+       "type": "int"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "ScalarOpt_dtype",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "p",
+       "type": "Optional[number]"
+      },
+      {
+       "kind": "Int",
+       "name": "dtype",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "ScalarOpt_dtype_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "p",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Scalar_out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "2",
+      "has_default": true,
+      "kind": "Other",
+      "name": "p",
+      "type": "number"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "Scalar",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::normal_": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Float",
+       "name": "mean",
+       "type": "float"
+      },
+      {
+       "kind": "Float",
+       "name": "std",
+       "type": "float"
+      },
+      {
+       "kind": "Optional",
+       "name": "generator",
+       "type": "Optional[Generator]"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "0.0",
+      "has_default": true,
+      "kind": "Float",
+      "name": "mean",
+      "type": "float"
+     },
+     {
+      "default": "1.0",
+      "has_default": true,
+      "kind": "Float",
+      "name": "std",
+      "type": "float"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "generator",
+      "type": "Optional[Generator]"
+     }
+    ],
+    "num_args": 4,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 5
+  },
+  "aten::normalize": {
+   "all_overloads": [],
+   "aten": null,
+   "count": 15
+  },
+  "aten::numel": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "int"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "int"
+    ]
+   },
+   "count": 1
+  },
+  "aten::ones": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "IntList",
+      "name": "size",
+      "type": "List[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "layout",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "pin_memory",
+      "type": "Optional[bool]"
+     }
+    ],
+    "num_args": 5,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 16
+  },
+  "aten::ones_like": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      },
+      {
+       "kind": "Optional",
+       "name": "memory_format",
+       "type": "Optional[int]"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "memory_format",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "layout",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "pin_memory",
+      "type": "Optional[bool]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "memory_format",
+      "type": "Optional[int]"
+     }
+    ],
+    "num_args": 6,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 10
+  },
+  "aten::pow": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "exponent",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Tensor_Tensor",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "exponent",
+       "type": "number"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Tensor_Scalar",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "self",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "exponent",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "exponent",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Tensor_Tensor_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "self",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "exponent",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Scalar_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "exponent",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Tensor_Scalar_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex_float",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "number"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "Scalar_Scalar",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_to_int",
+     "return_types": [
+      "int"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "exponent",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "Tensor_Tensor",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 6
+  },
+  "aten::prelu": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "weight",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "weight",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::rand": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "generator",
+       "type": "Optional[Generator]"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "generator",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "generator",
+       "type": "Optional[Generator]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "generator_out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "IntList",
+      "name": "size",
+      "type": "List[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "layout",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "pin_memory",
+      "type": "Optional[bool]"
+     }
+    ],
+    "num_args": 5,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 3
+  },
+  "aten::randn": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "generator",
+       "type": "Optional[Generator]"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "generator",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "generator",
+       "type": "Optional[Generator]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "generator_out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "IntList",
+      "name": "size",
+      "type": "List[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "layout",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "pin_memory",
+      "type": "Optional[bool]"
+     }
+    ],
+    "num_args": 5,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 22
+  },
+  "aten::relu": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 18
+  },
+  "aten::reshape": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "IntList",
+       "name": "shape",
+       "type": "List[int]"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "IntList",
+      "name": "shape",
+      "type": "List[int]"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::rnn_tanh": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "input",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "hx",
+       "type": "Tensor"
+      },
+      {
+       "kind": "TensorList",
+       "name": "params",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "Bool",
+       "name": "has_biases",
+       "type": "bool"
+      },
+      {
+       "kind": "Int",
+       "name": "num_layers",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "dropout",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "train",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "bidirectional",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "batch_first",
+       "type": "bool"
+      }
+     ],
+     "num_args": 9,
+     "num_returns": 2,
+     "overload": "input",
+     "return_types": [
+      "Tensor",
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "data",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "batch_sizes",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "hx",
+       "type": "Tensor"
+      },
+      {
+       "kind": "TensorList",
+       "name": "params",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "Bool",
+       "name": "has_biases",
+       "type": "bool"
+      },
+      {
+       "kind": "Int",
+       "name": "num_layers",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "dropout",
+       "type": "float"
+      },
+      {
+       "kind": "Bool",
+       "name": "train",
+       "type": "bool"
+      },
+      {
+       "kind": "Bool",
+       "name": "bidirectional",
+       "type": "bool"
+      }
+     ],
+     "num_args": 9,
+     "num_returns": 2,
+     "overload": "data",
+     "return_types": [
+      "Tensor",
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "input",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "hx",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "TensorList",
+      "name": "params",
+      "type": "List[Tensor]"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "has_biases",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Int",
+      "name": "num_layers",
+      "type": "int"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Float",
+      "name": "dropout",
+      "type": "float"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "train",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "bidirectional",
+      "type": "bool"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Bool",
+      "name": "batch_first",
+      "type": "bool"
+     }
+    ],
+    "num_args": 9,
+    "num_returns": 2,
+    "overload": "input",
+    "return_types": [
+     "Tensor",
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::sigmoid": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 24
+  },
+  "aten::silu": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 3
+  },
+  "aten::size": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "int"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "List[int]"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "List[int]"
+    ]
+   },
+   "count": 4
+  },
+  "aten::softmax": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "int_out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Int",
+      "name": "dim",
+      "type": "int"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "int",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 10
+  },
+  "aten::softplus": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "beta",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "threshold",
+       "type": "number"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "beta",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "threshold",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "1",
+      "has_default": true,
+      "kind": "Other",
+      "name": "beta",
+      "type": "number"
+     },
+     {
+      "default": "20",
+      "has_default": true,
+      "kind": "Other",
+      "name": "threshold",
+      "type": "number"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 2
+  },
+  "aten::sqrt": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "number"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 2
+  },
+  "aten::squeeze": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "dim",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "IntList",
+       "name": "dim",
+       "type": "List[int]"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "dims",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 4
+  },
+  "aten::stack": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "TensorList",
+       "name": "tensors",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "TensorList",
+       "name": "tensors",
+       "type": "List[Tensor]"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "TensorList",
+      "name": "tensors",
+      "type": "List[Tensor]"
+     },
+     {
+      "default": "0",
+      "has_default": true,
+      "kind": "Int",
+      "name": "dim",
+      "type": "int"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 12
+  },
+  "aten::sub": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "alpha",
+       "type": "number"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Tensor",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "other",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "alpha",
+       "type": "number"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "alpha",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "other",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "alpha",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "Scalar_out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "int"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex_int",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "complex"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "complex_float",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      },
+      {
+       "kind": "Float",
+       "name": "b",
+       "type": "float"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "int_float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      },
+      {
+       "kind": "Int",
+       "name": "b",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "float_int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "b",
+       "type": "number"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "number"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "other",
+      "type": "Tensor"
+     },
+     {
+      "default": "1",
+      "has_default": true,
+      "kind": "Other",
+      "name": "alpha",
+      "type": "number"
+     }
+    ],
+    "num_args": 3,
+    "num_returns": 1,
+    "overload": "Tensor",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 9
+  },
+  "aten::tanh": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "a",
+       "type": "int"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "a",
+       "type": "float"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "float"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "complex"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "complex",
+     "return_types": [
+      "complex"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "a",
+       "type": "number"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "number"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 17
+  },
+  "aten::tensor": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Bool",
+       "name": "t",
+       "type": "bool"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Bool",
+       "name": "requires_grad",
+       "type": "bool"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "bool",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Float",
+       "name": "t",
+       "type": "float"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Bool",
+       "name": "requires_grad",
+       "type": "bool"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "float",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Int",
+       "name": "t",
+       "type": "int"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Bool",
+       "name": "requires_grad",
+       "type": "bool"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "int",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Other",
+       "name": "t",
+       "type": "complex"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Bool",
+       "name": "requires_grad",
+       "type": "bool"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "complex",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "List",
+       "name": "data",
+       "type": "List[t]"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Bool",
+       "name": "requires_grad",
+       "type": "bool"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "List",
+      "name": "data",
+      "type": "List[t]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": "False",
+      "has_default": true,
+      "kind": "Bool",
+      "name": "requires_grad",
+      "type": "bool"
+     }
+    ],
+    "num_args": 4,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 5
+  },
+  "aten::tril": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "diagonal",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "diagonal",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "0",
+      "has_default": true,
+      "kind": "Int",
+      "name": "diagonal",
+      "type": "int"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 2
+  },
+  "aten::triu": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "diagonal",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "diagonal",
+       "type": "int"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "0",
+      "has_default": true,
+      "kind": "Int",
+      "name": "diagonal",
+      "type": "int"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 8
+  },
+  "aten::uniform_": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Float",
+       "name": "from",
+       "type": "float"
+      },
+      {
+       "kind": "Float",
+       "name": "to",
+       "type": "float"
+      },
+      {
+       "kind": "Optional",
+       "name": "generator",
+       "type": "Optional[Generator]"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": "0.0",
+      "has_default": true,
+      "kind": "Float",
+      "name": "from",
+      "type": "float"
+     },
+     {
+      "default": "1.0",
+      "has_default": true,
+      "kind": "Float",
+      "name": "to",
+      "type": "float"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "generator",
+      "type": "Optional[Generator]"
+     }
+    ],
+    "num_args": 4,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 1
+  },
+  "aten::unsqueeze": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Int",
+       "name": "dim",
+       "type": "int"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Int",
+      "name": "dim",
+      "type": "int"
+     }
+    ],
+    "num_args": 2,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 4
+  },
+  "aten::where": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "condition",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "self",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "condition",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "other",
+       "type": "number"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "ScalarOther",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "condition",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "self",
+       "type": "number"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "ScalarSelf",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "condition",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Other",
+       "name": "self",
+       "type": "number"
+      },
+      {
+       "kind": "Other",
+       "name": "other",
+       "type": "number"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "Scalar",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "condition",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 1,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "List[Tensor]"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "condition",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "other",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 4,
+     "num_returns": 1,
+     "overload": "self_out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "condition",
+      "type": "Tensor"
+     }
+    ],
+    "num_args": 1,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "List[Tensor]"
+    ]
+   },
+   "count": 2
+  },
+  "aten::xavier_uniform_": {
+   "all_overloads": [],
+   "aten": null,
+   "count": 12
+  },
+  "aten::zeros": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      }
+     ],
+     "num_args": 5,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "IntList",
+       "name": "size",
+       "type": "List[int]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 2,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "IntList",
+      "name": "size",
+      "type": "List[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "layout",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "pin_memory",
+      "type": "Optional[bool]"
+     }
+    ],
+    "num_args": 5,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 64
+  },
+  "aten::zeros_like": {
+   "all_overloads": [
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "dtype",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "layout",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Optional",
+       "name": "device",
+       "type": "Optional[Device]"
+      },
+      {
+       "kind": "Optional",
+       "name": "pin_memory",
+       "type": "Optional[bool]"
+      },
+      {
+       "kind": "Optional",
+       "name": "memory_format",
+       "type": "Optional[int]"
+      }
+     ],
+     "num_args": 6,
+     "num_returns": 1,
+     "overload": "",
+     "return_types": [
+      "Tensor"
+     ]
+    },
+    {
+     "args": [
+      {
+       "kind": "Tensor",
+       "name": "self",
+       "type": "Tensor"
+      },
+      {
+       "kind": "Optional",
+       "name": "memory_format",
+       "type": "Optional[int]"
+      },
+      {
+       "kind": "Tensor",
+       "name": "out",
+       "type": "Tensor"
+      }
+     ],
+     "num_args": 3,
+     "num_returns": 1,
+     "overload": "out",
+     "return_types": [
+      "Tensor"
+     ]
+    }
+   ],
+   "aten": {
+    "args": [
+     {
+      "default": null,
+      "has_default": false,
+      "kind": "Tensor",
+      "name": "self",
+      "type": "Tensor"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "dtype",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "layout",
+      "type": "Optional[int]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "device",
+      "type": "Optional[Device]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "pin_memory",
+      "type": "Optional[bool]"
+     },
+     {
+      "default": null,
+      "has_default": true,
+      "kind": "Optional",
+      "name": "memory_format",
+      "type": "Optional[int]"
+     }
+    ],
+    "num_args": 6,
+    "num_returns": 1,
+    "overload": "",
+    "return_types": [
+     "Tensor"
+    ]
+   },
+   "count": 2
+  }
+ },
+ "torch_ops": {
+  "amax": 2,
+  "arange": 15,
+  "bmm": 3,
+  "cat": 118,
+  "clamp": 2,
+  "constant_": 2,
+  "dropout": 12,
+  "elu": 2,
+  "exp": 6,
+  "expm1": 2,
+  "eye": 1,
+  "full": 4,
+  "full_like": 3,
+  "gather": 1,
+  "l1_loss": 1,
+  "linear": 2,
+  "log": 3,
+  "log1p": 2,
+  "log_softmax": 5,
+  "logical_not": 1,
+  "matmul": 56,
+  "max": 3,
+  "mm": 1,
+  "mse_loss": 3,
+  "mul": 13,
+  "ne": 1,
+  "nll_loss": 1,
+  "norm": 1,
+  "normal_": 5,
+  "normalize": 15,
+  "ones": 16,
+  "ones_like": 10,
+  "pow": 6,
+  "rand": 3,
+  "randn": 22,
+  "relu": 17,
+  "sigmoid": 23,
+  "silu": 2,
+  "softmax": 10,
+  "softplus": 1,
+  "sqrt": 2,
+  "stack": 12,
+  "sub": 9,
+  "tanh": 16,
+  "tensor": 5,
+  "tril": 2,
+  "triu": 8,
+  "uniform_": 1,
+  "where": 2,
+  "xavier_uniform_": 12,
+  "zeros": 61,
+  "zeros_like": 2
+ }
+}

@@ -1,0 +1,6318 @@
+{
+ "adaptive_avg_pool1d": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "IntList",
+    "name": "output_size",
+    "type": "List[int]"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "kernel_shape",
+      "ints",
+      [
+       2
+      ]
+     ],
+     [
+      "strides",
+      "ints",
+      [
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "AveragePool"
+   }
+  ]
+ },
+ "add_": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "other",
+    "type": "Tensor"
+   },
+   {
+    "default": "1",
+    "has_default": true,
+    "kind": "Other",
+    "name": "alpha",
+    "type": "number"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "amax": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": "[]",
+    "has_default": true,
+    "kind": "IntList",
+    "name": "dim",
+    "type": "List[int]"
+   },
+   {
+    "default": "False",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "keepdim",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axes",
+      "ints",
+      [
+       0
+      ]
+     ],
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "ReduceMax"
+   }
+  ]
+ },
+ "arange": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Other",
+    "name": "end",
+    "type": "number"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "layout",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "pin_memory",
+    "type": "Optional[bool]"
+   }
+  ],
+  "aten_num_args": 5,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "int64"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ },
+ "avg_pool1d": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "IntList",
+    "name": "kernel_size",
+    "type": "List[int]"
+   },
+   {
+    "default": "[]",
+    "has_default": true,
+    "kind": "IntList",
+    "name": "stride",
+    "type": "List[int]"
+   },
+   {
+    "default": "[0]",
+    "has_default": true,
+    "kind": "IntList",
+    "name": "padding",
+    "type": "List[int]"
+   },
+   {
+    "default": "False",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "ceil_mode",
+    "type": "bool"
+   },
+   {
+    "default": "True",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "count_include_pad",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 6,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "ceil_mode",
+      "int",
+      0
+     ],
+     [
+      "count_include_pad",
+      "int",
+      1
+     ],
+     [
+      "kernel_shape",
+      "ints",
+      [
+       2
+      ]
+     ],
+     [
+      "pads",
+      "ints",
+      [
+       0,
+       0
+      ]
+     ],
+     [
+      "strides",
+      "ints",
+      [
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "AveragePool"
+   }
+  ]
+ },
+ "batch_norm": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "input",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Optional",
+    "name": "weight",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Optional",
+    "name": "bias",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Optional",
+    "name": "running_mean",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Optional",
+    "name": "running_var",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "training",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Float",
+    "name": "momentum",
+    "type": "float"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Float",
+    "name": "eps",
+    "type": "float"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "cudnn_enabled",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 9,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 2,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Identity"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A2"
+    ],
+    "nout": 1,
+    "op": "Identity"
+   },
+   {
+    "attrs": [
+     [
+      "epsilon",
+      "float",
+      9.999999747378752e-06
+     ],
+     [
+      "momentum",
+      "float",
+      0.8999999761581421
+     ],
+     [
+      "training_mode",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@W0",
+     "@A1",
+     "@A2",
+     "#1",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "BatchNormalization"
+   }
+  ]
+ },
+ "bmm": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "mat2",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "MatMul"
+   }
+  ]
+ },
+ "cat": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "TensorList",
+    "name": "tensors",
+    "type": "List[Tensor]"
+   },
+   {
+    "default": "0",
+    "has_default": true,
+    "kind": "Int",
+    "name": "dim",
+    "type": "int"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@L0",
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   }
+  ]
+ },
+ "clamp": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "min",
+    "type": "Optional[number]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "max",
+    "type": "Optional[number]"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float64"
+   },
+   {
+    "data": 1.0,
+    "dims": [],
+    "dtype": "float64"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "#0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Clip"
+   }
+  ]
+ },
+ "dropout": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "input",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Float",
+    "name": "p",
+    "type": "float"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "train",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": 0.5,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": true,
+    "dims": [],
+    "dtype": "bool"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "K0",
+     "K1"
+    ],
+    "nout": 2,
+    "op": "Dropout"
+   }
+  ]
+ },
+ "elu": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": "1",
+    "has_default": true,
+    "kind": "Other",
+    "name": "alpha",
+    "type": "number"
+   },
+   {
+    "default": "1",
+    "has_default": true,
+    "kind": "Other",
+    "name": "scale",
+    "type": "number"
+   },
+   {
+    "default": "1",
+    "has_default": true,
+    "kind": "Other",
+    "name": "input_scale",
+    "type": "number"
+   }
+  ],
+  "aten_num_args": 4,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "alpha",
+      "float",
+      1.0
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Elu"
+   }
+  ]
+ },
+ "embedding": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "weight",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "indices",
+    "type": "Tensor"
+   },
+   {
+    "default": "-1",
+    "has_default": true,
+    "kind": "Int",
+    "name": "padding_idx",
+    "type": "int"
+   },
+   {
+    "default": "False",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "scale_grad_by_freq",
+    "type": "bool"
+   },
+   {
+    "default": "False",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "sparse",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 5,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 1,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@W0",
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   }
+  ]
+ },
+ "embedding_bag": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "weight",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "indices",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "offsets",
+    "type": "Tensor"
+   },
+   {
+    "default": "False",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "scale_grad_by_freq",
+    "type": "bool"
+   },
+   {
+    "default": "0",
+    "has_default": true,
+    "kind": "Int",
+    "name": "mode",
+    "type": "int"
+   },
+   {
+    "default": "False",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "sparse",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "per_sample_weights",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": "False",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "include_last_offset",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 8,
+  "aten_num_returns": 4,
+  "aten_return_types": [
+   "Tensor",
+   "Tensor",
+   "Tensor",
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     0
+    ],
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     1
+    ],
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K0",
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Range"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@T2",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "GreaterOrEqual"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "#5"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "inputs": [
+     "#6"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7",
+     "#9"
+    ],
+    "nout": 1,
+    "op": "MatMul"
+   }
+  ]
+ },
+ "exp": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Exp"
+   }
+  ]
+ },
+ "expm1": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     1.0
+    ],
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Exp"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   }
+  ]
+ },
+ "eye": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Int",
+    "name": "n",
+    "type": "int"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "layout",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "pin_memory",
+    "type": "Optional[bool]"
+   }
+  ],
+  "aten_num_args": 5,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "float32"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ },
+ "flatten": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": "0",
+    "has_default": true,
+    "kind": "Int",
+    "name": "start_dim",
+    "type": "int"
+   },
+   {
+    "default": "-1",
+    "has_default": true,
+    "kind": "Int",
+    "name": "end_dim",
+    "type": "int"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      2
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Flatten"
+   }
+  ]
+ },
+ "full": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "IntList",
+    "name": "size",
+    "type": "List[int]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Other",
+    "name": "fill_value",
+    "type": "number"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "layout",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "pin_memory",
+    "type": "Optional[bool]"
+   }
+  ],
+  "aten_num_args": 6,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "float32"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ },
+ "full_like": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Other",
+    "name": "fill_value",
+    "type": "number"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "layout",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "pin_memory",
+    "type": "Optional[bool]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "memory_format",
+    "type": "Optional[int]"
+   }
+  ],
+  "aten_num_args": 7,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "float32"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ },
+ "gather": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Int",
+    "name": "dim",
+    "type": "int"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "index",
+    "type": "Tensor"
+   },
+   {
+    "default": "False",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "sparse_grad",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 4,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "GatherElements"
+   }
+  ]
+ },
+ "gelu": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": "none",
+    "has_default": true,
+    "kind": "Str",
+    "name": "approximate",
+    "type": "str"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": 1.4142135381698608,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 1.0,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.5,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Div"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Erf"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   }
+  ]
+ },
+ "group_norm": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "input",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Int",
+    "name": "num_groups",
+    "type": "int"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "weight",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "bias",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": "1e-05",
+    "has_default": true,
+    "kind": "Float",
+    "name": "eps",
+    "type": "float"
+   },
+   {
+    "default": "True",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "cudnn_enabled",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 6,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     0,
+     2,
+     -1
+    ],
+    "dims": [
+     3
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     1.0,
+     1.0
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     0.0,
+     0.0
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     1.0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     0.0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@T0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [
+     [
+      "epsilon",
+      "float",
+      9.999999747378752e-06
+     ]
+    ],
+    "inputs": [
+     "#0",
+     "K1",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "InstanceNormalization"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#1",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#4",
+     "K4"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "gru": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "input",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "hx",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "TensorList",
+    "name": "params",
+    "type": "List[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "has_biases",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Int",
+    "name": "num_layers",
+    "type": "int"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Float",
+    "name": "dropout",
+    "type": "float"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "train",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "bidirectional",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "batch_first",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 9,
+  "aten_num_returns": 2,
+  "aten_return_types": [
+   "Tensor",
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     16
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     16
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     16
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     16
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     16
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     16
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     16
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     16
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dims": [
+     1,
+     2,
+     8
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 4,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "@W0"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@W1",
+     "K0",
+     "K1",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@W1",
+     "K3",
+     "K4",
+     "K5"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@W1",
+     "K6",
+     "K7",
+     "K8"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#1",
+     "#2",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@L2",
+     "K9",
+     "K10",
+     "K11"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@L2",
+     "K12",
+     "K13",
+     "K14"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@L2",
+     "K15",
+     "K16",
+     "K17"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#5",
+     "#6",
+     "#7"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A3",
+     "K18",
+     "K19",
+     "K20"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A3",
+     "K21",
+     "K22",
+     "K23"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A3",
+     "K24",
+     "K25",
+     "K26"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#9",
+     "#10",
+     "#11"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A4",
+     "K27",
+     "K28",
+     "K29"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A4",
+     "K30",
+     "K31",
+     "K32"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A4",
+     "K33",
+     "K34",
+     "K35"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#13",
+     "#14",
+     "#15"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#12",
+     "#16"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#4",
+     "K36"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#8",
+     "K37"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#17",
+     "K38"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#21",
+     "K39"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#22",
+     "K40"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K41",
+     "K42"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#24",
+     "#23",
+     "K43"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K44",
+     "#25"
+    ],
+    "nout": 1,
+    "op": "Expand"
+   },
+   {
+    "attrs": [
+     [
+      "hidden_size",
+      "int",
+      8
+     ],
+     [
+      "linear_before_reset",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "#0",
+     "#18",
+     "#19",
+     "#20",
+     null,
+     "#26"
+    ],
+    "nout": 2,
+    "op": "GRU"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#27.0",
+     "K45"
+    ],
+    "nout": 1,
+    "op": "Squeeze"
+   },
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "#28"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   }
+  ]
+ },
+ "hardsigmoid": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "alpha",
+      "float",
+      0.1666666716337204
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "HardSigmoid"
+   }
+  ]
+ },
+ "hardswish": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "HardSwish"
+   }
+  ]
+ },
+ "instance_norm": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "input",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Optional",
+    "name": "weight",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Optional",
+    "name": "bias",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Optional",
+    "name": "running_mean",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Optional",
+    "name": "running_var",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "use_input_stats",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Float",
+    "name": "momentum",
+    "type": "float"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Float",
+    "name": "eps",
+    "type": "float"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "cudnn_enabled",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 9,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     1.0,
+     1.0
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     0.0,
+     0.0
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [
+     [
+      "epsilon",
+      "float",
+      9.999999747378752e-06
+     ]
+    ],
+    "inputs": [
+     "#0",
+     "K1",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "InstanceNormalization"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Squeeze"
+   }
+  ]
+ },
+ "l1_loss": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "target",
+    "type": "Tensor"
+   },
+   {
+    "default": "1",
+    "has_default": true,
+    "kind": "Int",
+    "name": "reduction",
+    "type": "int"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     1.0
+    ],
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     6.0
+    ],
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Abs"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Div"
+   }
+  ]
+ },
+ "layer_norm": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "input",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "IntList",
+    "name": "normalized_shape",
+    "type": "List[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "weight",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "bias",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": "1e-05",
+    "has_default": true,
+    "kind": "Float",
+    "name": "eps",
+    "type": "float"
+   },
+   {
+    "default": "True",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "cudnn_enable",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 6,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "dims": [
+     4
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dims": [
+     4
+    ],
+    "dtype": "float32"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      -1
+     ],
+     [
+      "epsilon",
+      "float",
+      9.999999747378752e-06
+     ]
+    ],
+    "inputs": [
+     "@T0",
+     "K0",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "LayerNormalization"
+   }
+  ]
+ },
+ "leaky_relu": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": "0.01",
+    "has_default": true,
+    "kind": "Other",
+    "name": "negative_slope",
+    "type": "number"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "alpha",
+      "float",
+      0.009999999776482582
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "LeakyRelu"
+   }
+  ]
+ },
+ "linear": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "input",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "weight",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "bias",
+    "type": "Optional[Tensor]"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "inputs": [
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "MatMul"
+   }
+  ]
+ },
+ "log": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Log"
+   }
+  ]
+ },
+ "log1p": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": 1.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "K0",
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Log"
+   }
+  ]
+ },
+ "log_softmax": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Int",
+    "name": "dim",
+    "type": "int"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "LogSoftmax"
+   }
+  ]
+ },
+ "logical_not": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Not"
+   }
+  ]
+ },
+ "lstm": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "input",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "TensorList",
+    "name": "hx",
+    "type": "List[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "TensorList",
+    "name": "params",
+    "type": "List[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "has_biases",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Int",
+    "name": "num_layers",
+    "type": "int"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Float",
+    "name": "dropout",
+    "type": "float"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "train",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "bidirectional",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "batch_first",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 9,
+  "aten_num_returns": 3,
+  "aten_return_types": [
+   "Tensor",
+   "Tensor",
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     32
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     32
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     32
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     32
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     24
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dims": [
+     1,
+     2,
+     8
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dims": [
+     1,
+     2,
+     8
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 4,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "@W0"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@L1",
+     "K0",
+     "K1",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@L1",
+     "K3",
+     "K4",
+     "K5"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@L1",
+     "K6",
+     "K7",
+     "K8"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#1",
+     "#2",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@L2",
+     "K9",
+     "K10",
+     "K11"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@L2",
+     "K12",
+     "K13",
+     "K14"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@L2",
+     "K15",
+     "K16",
+     "K17"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#5",
+     "#6",
+     "#7"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A3",
+     "K18",
+     "K19",
+     "K20"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A3",
+     "K21",
+     "K22",
+     "K23"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A3",
+     "K24",
+     "K25",
+     "K26"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#9",
+     "#10",
+     "#11"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A4",
+     "K27",
+     "K28",
+     "K29"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A4",
+     "K30",
+     "K31",
+     "K32"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A4",
+     "K33",
+     "K34",
+     "K35"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#13",
+     "#14",
+     "#15"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#12",
+     "#16"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#4",
+     "K36"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#8",
+     "K37"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#17",
+     "K38"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#21",
+     "K39"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#22",
+     "K40"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K41",
+     "K42"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#24",
+     "#23",
+     "K43"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K44",
+     "#25"
+    ],
+    "nout": 1,
+    "op": "Expand"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#27",
+     "K45"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#28",
+     "K46"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K47",
+     "K48"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#30",
+     "#29",
+     "K49"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K50",
+     "#31"
+    ],
+    "nout": 1,
+    "op": "Expand"
+   },
+   {
+    "attrs": [
+     [
+      "hidden_size",
+      "int",
+      8
+     ]
+    ],
+    "inputs": [
+     "#0",
+     "#18",
+     "#19",
+     "#20",
+     null,
+     "#26",
+     "#32"
+    ],
+    "nout": 3,
+    "op": "LSTM"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#33.0",
+     "K51"
+    ],
+    "nout": 1,
+    "op": "Squeeze"
+   },
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "#34"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   }
+  ]
+ },
+ "matmul": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "other",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "MatMul"
+   }
+  ]
+ },
+ "max": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "ReduceMax"
+   }
+  ]
+ },
+ "max_pool1d": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "IntList",
+    "name": "kernel_size",
+    "type": "List[int]"
+   },
+   {
+    "default": "[]",
+    "has_default": true,
+    "kind": "IntList",
+    "name": "stride",
+    "type": "List[int]"
+   },
+   {
+    "default": "[0]",
+    "has_default": true,
+    "kind": "IntList",
+    "name": "padding",
+    "type": "List[int]"
+   },
+   {
+    "default": "[1]",
+    "has_default": true,
+    "kind": "IntList",
+    "name": "dilation",
+    "type": "List[int]"
+   },
+   {
+    "default": "False",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "ceil_mode",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 6,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "ceil_mode",
+      "int",
+      0
+     ],
+     [
+      "dilations",
+      "ints",
+      [
+       1
+      ]
+     ],
+     [
+      "kernel_shape",
+      "ints",
+      [
+       2
+      ]
+     ],
+     [
+      "pads",
+      "ints",
+      [
+       0,
+       0
+      ]
+     ],
+     [
+      "strides",
+      "ints",
+      [
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "MaxPool"
+   }
+  ]
+ },
+ "mm": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "mat2",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "alpha",
+      "float",
+      1.0
+     ],
+     [
+      "beta",
+      "float",
+      0.0
+     ]
+    ],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Gemm"
+   }
+  ]
+ },
+ "mse_loss": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "target",
+    "type": "Tensor"
+   },
+   {
+    "default": "1",
+    "has_default": true,
+    "kind": "Int",
+    "name": "reduction",
+    "type": "int"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#2"
+    ],
+    "nout": 1,
+    "op": "ReduceMean"
+   }
+  ]
+ },
+ "mul": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "other",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   }
+  ]
+ },
+ "ne": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "other",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Equal"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Not"
+   }
+  ]
+ },
+ "nll_loss": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "target",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "weight",
+    "type": "Optional[Tensor]"
+   },
+   {
+    "default": "1",
+    "has_default": true,
+    "kind": "Int",
+    "name": "reduction",
+    "type": "int"
+   },
+   {
+    "default": "-100",
+    "has_default": true,
+    "kind": "Int",
+    "name": "ignore_index",
+    "type": "int"
+   }
+  ],
+  "aten_num_args": 5,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "ignore_index",
+      "int",
+      -100
+     ],
+     [
+      "reduction",
+      "str",
+      "mean"
+     ]
+    ],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "NegativeLogLikelihoodLoss"
+   }
+  ]
+ },
+ "norm": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": "2",
+    "has_default": true,
+    "kind": "Other",
+    "name": "p",
+    "type": "number"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axes",
+      "ints",
+      []
+     ],
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "ReduceL2"
+   }
+  ]
+ },
+ "normalize": {
+  "aten_args": [],
+  "aten_num_args": -1,
+  "aten_num_returns": -1,
+  "aten_return_types": [],
+  "consts": [
+   {
+    "data": 1e-12,
+    "dims": [],
+    "dtype": "float64"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axes",
+      "ints",
+      [
+       0
+      ]
+     ],
+     [
+      "keepdims",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceL2"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#1",
+     null
+    ],
+    "nout": 1,
+    "op": "Clip"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Expand"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Div"
+   }
+  ]
+ },
+ "numel": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "int"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "int64"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ },
+ "ones": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "IntList",
+    "name": "size",
+    "type": "List[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "layout",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "pin_memory",
+    "type": "Optional[bool]"
+   }
+  ],
+  "aten_num_args": 5,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "float32"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ },
+ "ones_like": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "layout",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "pin_memory",
+    "type": "Optional[bool]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "memory_format",
+    "type": "Optional[int]"
+   }
+  ],
+  "aten_num_args": 6,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "float32"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ },
+ "pow": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "exponent",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Pow"
+   }
+  ]
+ },
+ "prelu": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "weight",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "PRelu"
+   }
+  ]
+ },
+ "rand": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "IntList",
+    "name": "size",
+    "type": "List[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "layout",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "pin_memory",
+    "type": "Optional[bool]"
+   }
+  ],
+  "aten_num_args": 5,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "dtype",
+      "int",
+      1
+     ],
+     [
+      "shape",
+      "ints",
+      [
+       2,
+       3
+      ]
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "RandomUniform"
+   }
+  ]
+ },
+ "randn": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "IntList",
+    "name": "size",
+    "type": "List[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "layout",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "pin_memory",
+    "type": "Optional[bool]"
+   }
+  ],
+  "aten_num_args": 5,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "dtype",
+      "int",
+      1
+     ],
+     [
+      "shape",
+      "ints",
+      [
+       2,
+       3
+      ]
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "RandomNormal"
+   }
+  ]
+ },
+ "relu": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Relu"
+   }
+  ]
+ },
+ "reshape": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "IntList",
+    "name": "shape",
+    "type": "List[int]"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     3,
+     2
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@T0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   }
+  ]
+ },
+ "rnn_tanh": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "input",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "hx",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "TensorList",
+    "name": "params",
+    "type": "List[Tensor]"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "has_biases",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Int",
+    "name": "num_layers",
+    "type": "int"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Float",
+    "name": "dropout",
+    "type": "float"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "train",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "bidirectional",
+    "type": "bool"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Bool",
+    "name": "batch_first",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 9,
+  "aten_num_returns": 2,
+  "aten_return_types": [
+   "Tensor",
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dims": [
+     1,
+     2,
+     8
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 4,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "@W0"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A3",
+     "@A4"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@W1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@L2",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#5",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#6",
+     "K4"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K5",
+     "K6"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#8",
+     "#7",
+     "K7"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K8",
+     "#9"
+    ],
+    "nout": 1,
+    "op": "Expand"
+   },
+   {
+    "attrs": [
+     [
+      "activations",
+      "strings",
+      [
+       "Tanh"
+      ]
+     ],
+     [
+      "hidden_size",
+      "int",
+      8
+     ]
+    ],
+    "inputs": [
+     "#0",
+     "#2",
+     "#3",
+     "#4",
+     null,
+     "#10"
+    ],
+    "nout": 2,
+    "op": "RNN"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#11.0",
+     "K9"
+    ],
+    "nout": 1,
+    "op": "Squeeze"
+   },
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "#12"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   }
+  ]
+ },
+ "sigmoid": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Sigmoid"
+   }
+  ]
+ },
+ "silu": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Sigmoid"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   }
+  ]
+ },
+ "size": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "List[int]"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "int64"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ },
+ "softmax": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Int",
+    "name": "dim",
+    "type": "int"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Softmax"
+   }
+  ]
+ },
+ "softplus": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": "1",
+    "has_default": true,
+    "kind": "Other",
+    "name": "beta",
+    "type": "number"
+   },
+   {
+    "default": "20",
+    "has_default": true,
+    "kind": "Other",
+    "name": "threshold",
+    "type": "number"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Softplus"
+   }
+  ]
+ },
+ "sqrt": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Sqrt"
+   }
+  ]
+ },
+ "squeeze": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Squeeze"
+   }
+  ]
+ },
+ "stack": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "TensorList",
+    "name": "tensors",
+    "type": "List[Tensor]"
+   },
+   {
+    "default": "0",
+    "has_default": true,
+    "kind": "Int",
+    "name": "dim",
+    "type": "int"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@L0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   }
+  ]
+ },
+ "sub": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "other",
+    "type": "Tensor"
+   },
+   {
+    "default": "1",
+    "has_default": true,
+    "kind": "Other",
+    "name": "alpha",
+    "type": "number"
+   }
+  ],
+  "aten_num_args": 3,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@T1"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   }
+  ]
+ },
+ "tanh": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0"
+    ],
+    "nout": 1,
+    "op": "Tanh"
+   }
+  ]
+ },
+ "tensor": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "List",
+    "name": "data",
+    "type": "List[t]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": "False",
+    "has_default": true,
+    "kind": "Bool",
+    "name": "requires_grad",
+    "type": "bool"
+   }
+  ],
+  "aten_num_args": 4,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "float32"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ },
+ "tril": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": "0",
+    "has_default": true,
+    "kind": "Int",
+    "name": "diagonal",
+    "type": "int"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "upper",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@T0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Trilu"
+   }
+  ]
+ },
+ "triu": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": "0",
+    "has_default": true,
+    "kind": "Int",
+    "name": "diagonal",
+    "type": "int"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "upper",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "@T0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Trilu"
+   }
+  ]
+ },
+ "unsqueeze": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Int",
+    "name": "dim",
+    "type": "int"
+   }
+  ],
+  "aten_num_args": 2,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   }
+  ],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   }
+  ]
+ },
+ "where": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "condition",
+    "type": "Tensor"
+   }
+  ],
+  "aten_num_args": 1,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "List[Tensor]"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@T0",
+     "@A1",
+     "@A2"
+    ],
+    "nout": 1,
+    "op": "Where"
+   }
+  ]
+ },
+ "zeros": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "IntList",
+    "name": "size",
+    "type": "List[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "layout",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "pin_memory",
+    "type": "Optional[bool]"
+   }
+  ],
+  "aten_num_args": 5,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "float32"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ },
+ "zeros_like": {
+  "aten_args": [
+   {
+    "default": null,
+    "has_default": false,
+    "kind": "Tensor",
+    "name": "self",
+    "type": "Tensor"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "dtype",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "layout",
+    "type": "Optional[int]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "device",
+    "type": "Optional[Device]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "pin_memory",
+    "type": "Optional[bool]"
+   },
+   {
+    "default": null,
+    "has_default": true,
+    "kind": "Optional",
+    "name": "memory_format",
+    "type": "Optional[int]"
+   }
+  ],
+  "aten_num_args": 6,
+  "aten_num_returns": 1,
+  "aten_return_types": [
+   "Tensor"
+  ],
+  "consts": [],
+  "num_weight_inputs": 0,
+  "steps": [
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [],
+       "dims": [],
+       "dtype": "float32"
+      }
+     ]
+    ],
+    "inputs": [],
+    "nout": 1,
+    "op": "Constant"
+   }
+  ]
+ }
+}

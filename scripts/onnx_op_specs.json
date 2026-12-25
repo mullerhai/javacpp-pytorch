@@ -1,0 +1,1055 @@
+{
+ "_reshape_from_tensor": [
+  {
+   "attrs": [
+    [
+     "allowzero",
+     "int",
+     0
+    ]
+   ],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Reshape"
+  }
+ ],
+ "abs": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Abs"
+  }
+ ],
+ "acos": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Acos"
+  }
+ ],
+ "add": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Add"
+  }
+ ],
+ "amax": [
+  {
+   "attrs": [
+    [
+     "axes",
+     "ints",
+     [
+      0
+     ]
+    ],
+    [
+     "keepdims",
+     "int",
+     0
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "ReduceMax"
+  }
+ ],
+ "amin": [
+  {
+   "attrs": [
+    [
+     "axes",
+     "ints",
+     [
+      0
+     ]
+    ],
+    [
+     "keepdims",
+     "int",
+     0
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "ReduceMin"
+  }
+ ],
+ "asin": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Asin"
+  }
+ ],
+ "atan": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Atan"
+  }
+ ],
+ "bmm": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "MatMul"
+  }
+ ],
+ "ceil": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Ceil"
+  }
+ ],
+ "celu": [
+  {
+   "attrs": [
+    [
+     "alpha",
+     "float",
+     1.0
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Celu"
+  }
+ ],
+ "eq": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Equal"
+  }
+ ],
+ "erf": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Erf"
+  }
+ ],
+ "exp": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Exp"
+  }
+ ],
+ "flatten": [
+  {
+   "attrs": [
+    [
+     "axis",
+     "int",
+     2
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Flatten"
+  }
+ ],
+ "floor": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Floor"
+  }
+ ],
+ "fmod": [
+  {
+   "attrs": [
+    [
+     "fmod",
+     "int",
+     1
+    ]
+   ],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Mod"
+  }
+ ],
+ "gather": [
+  {
+   "attrs": [
+    [
+     "axis",
+     "int",
+     0
+    ]
+   ],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "GatherElements"
+  }
+ ],
+ "ge": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "GreaterOrEqual"
+  }
+ ],
+ "isinf": [
+  {
+   "attrs": [
+    [
+     "to",
+     "int",
+     11
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Cast"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "#0"
+   ],
+   "nout": 1,
+   "op": "IsInf"
+  }
+ ],
+ "isnan": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "IsNaN"
+  }
+ ],
+ "le": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "LessOrEqual"
+  }
+ ],
+ "log": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Log"
+  }
+ ],
+ "log_softmax": [
+  {
+   "attrs": [
+    [
+     "axis",
+     "int",
+     0
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "LogSoftmax"
+  }
+ ],
+ "logical_and": [
+  {
+   "attrs": [
+    [
+     "to",
+     "int",
+     9
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Cast"
+  },
+  {
+   "attrs": [
+    [
+     "to",
+     "int",
+     9
+    ]
+   ],
+   "inputs": [
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Cast"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "#0",
+    "#1"
+   ],
+   "nout": 1,
+   "op": "And"
+  }
+ ],
+ "logical_not": [
+  {
+   "attrs": [
+    [
+     "to",
+     "int",
+     9
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Cast"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "#0"
+   ],
+   "nout": 1,
+   "op": "Not"
+  }
+ ],
+ "logical_or": [
+  {
+   "attrs": [
+    [
+     "to",
+     "int",
+     9
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Cast"
+  },
+  {
+   "attrs": [
+    [
+     "to",
+     "int",
+     9
+    ]
+   ],
+   "inputs": [
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Cast"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "#0",
+    "#1"
+   ],
+   "nout": 1,
+   "op": "Or"
+  }
+ ],
+ "logical_xor": [
+  {
+   "attrs": [
+    [
+     "to",
+     "int",
+     9
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Cast"
+  },
+  {
+   "attrs": [
+    [
+     "to",
+     "int",
+     9
+    ]
+   ],
+   "inputs": [
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Cast"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "#0",
+    "#1"
+   ],
+   "nout": 1,
+   "op": "Xor"
+  }
+ ],
+ "logsumexp": [
+  {
+   "attrs": [
+    [
+     "axes",
+     "ints",
+     [
+      0
+     ]
+    ],
+    [
+     "keepdims",
+     "int",
+     0
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "ReduceLogSumExp"
+  }
+ ],
+ "masked_select": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Shape"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "@A1",
+    "#0"
+   ],
+   "nout": 1,
+   "op": "Expand"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "#1"
+   ],
+   "nout": 1,
+   "op": "NonZero"
+  },
+  {
+   "attrs": [
+    [
+     "perm",
+     "ints",
+     [
+      1,
+      0
+     ]
+    ]
+   ],
+   "inputs": [
+    "#2"
+   ],
+   "nout": 1,
+   "op": "Transpose"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "#3"
+   ],
+   "nout": 1,
+   "op": "GatherND"
+  }
+ ],
+ "matmul": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "MatMul"
+  }
+ ],
+ "max_pool1d": [
+  {
+   "attrs": [
+    [
+     "ceil_mode",
+     "int",
+     0
+    ],
+    [
+     "dilations",
+     "ints",
+     [
+      1
+     ]
+    ],
+    [
+     "kernel_shape",
+     "ints",
+     [
+      2
+     ]
+    ],
+    [
+     "pads",
+     "ints",
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "strides",
+     "ints",
+     [
+      2
+     ]
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "MaxPool"
+  }
+ ],
+ "mm": [
+  {
+   "attrs": [
+    [
+     "alpha",
+     "float",
+     1.0
+    ],
+    [
+     "beta",
+     "float",
+     0.0
+    ]
+   ],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Gemm"
+  }
+ ],
+ "movedim": [
+  {
+   "attrs": [
+    [
+     "perm",
+     "ints",
+     [
+      1,
+      0,
+      2
+     ]
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Transpose"
+  }
+ ],
+ "mul": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Mul"
+  }
+ ],
+ "neg": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Neg"
+  }
+ ],
+ "permute": [
+  {
+   "attrs": [
+    [
+     "perm",
+     "ints",
+     [
+      0,
+      2,
+      1
+     ]
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Transpose"
+  }
+ ],
+ "pixel_shuffle": [
+  {
+   "attrs": [
+    [
+     "blocksize",
+     "int",
+     2
+    ],
+    [
+     "mode",
+     "str",
+     "CRD"
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "DepthToSpace"
+  }
+ ],
+ "pow": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Pow"
+  }
+ ],
+ "prelu": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "PRelu"
+  }
+ ],
+ "rand": [
+  {
+   "attrs": [
+    [
+     "dtype",
+     "int",
+     1
+    ],
+    [
+     "shape",
+     "ints",
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   "inputs": [],
+   "nout": 1,
+   "op": "RandomUniform"
+  }
+ ],
+ "randint": [
+  {
+   "attrs": [
+    [
+     "high",
+     "float",
+     10.0
+    ],
+    [
+     "low",
+     "float",
+     0.0
+    ],
+    [
+     "shape",
+     "ints",
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   "inputs": [],
+   "nout": 1,
+   "op": "RandomUniform"
+  },
+  {
+   "attrs": [
+    [
+     "to",
+     "int",
+     7
+    ]
+   ],
+   "inputs": [
+    "#0"
+   ],
+   "nout": 1,
+   "op": "Cast"
+  }
+ ],
+ "randn": [
+  {
+   "attrs": [
+    [
+     "dtype",
+     "int",
+     1
+    ],
+    [
+     "shape",
+     "ints",
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   "inputs": [],
+   "nout": 1,
+   "op": "RandomNormal"
+  }
+ ],
+ "reciprocal": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Reciprocal"
+  }
+ ],
+ "remainder": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Div"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "#0"
+   ],
+   "nout": 1,
+   "op": "Floor"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "#1",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Mul"
+  },
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "#2"
+   ],
+   "nout": 1,
+   "op": "Sub"
+  }
+ ],
+ "round": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Round"
+  }
+ ],
+ "scatter": [
+  {
+   "attrs": [
+    [
+     "axis",
+     "int",
+     0
+    ]
+   ],
+   "inputs": [
+    "@A0",
+    "@A1",
+    "@A2"
+   ],
+   "nout": 1,
+   "op": "ScatterElements"
+  }
+ ],
+ "selu": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Selu"
+  }
+ ],
+ "sigmoid": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Sigmoid"
+  }
+ ],
+ "sign": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Sign"
+  }
+ ],
+ "softmax": [
+  {
+   "attrs": [
+    [
+     "axis",
+     "int",
+     0
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Softmax"
+  }
+ ],
+ "sqrt": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Sqrt"
+  }
+ ],
+ "square": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Mul"
+  }
+ ],
+ "sub": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Sub"
+  }
+ ],
+ "t": [
+  {
+   "attrs": [
+    [
+     "perm",
+     "ints",
+     [
+      1,
+      0
+     ]
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Transpose"
+  }
+ ],
+ "tan": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Tan"
+  }
+ ],
+ "tanh": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Tanh"
+  }
+ ],
+ "threshold": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Relu"
+  }
+ ],
+ "transpose": [
+  {
+   "attrs": [
+    [
+     "perm",
+     "ints",
+     [
+      1,
+      0,
+      2
+     ]
+    ]
+   ],
+   "inputs": [
+    "@A0"
+   ],
+   "nout": 1,
+   "op": "Transpose"
+  }
+ ],
+ "true_divide": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1"
+   ],
+   "nout": 1,
+   "op": "Div"
+  }
+ ],
+ "where": [
+  {
+   "attrs": [],
+   "inputs": [
+    "@A0",
+    "@A1",
+    "@A2"
+   ],
+   "nout": 1,
+   "op": "Where"
+  }
+ ]
+}

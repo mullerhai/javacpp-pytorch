@@ -1,0 +1,247 @@
+====================================================================================================
+  推荐模型 六种格式 导出 / 加载 / 推理 + Python 交叉验证  ——  完整报告
+====================================================================================================
+
+  模型总数: 148
+  格式数  : 6  (ONNX, AOT/AOTI, SafeTensors, GGUF, TorchScript(.pt), Pickle(.pt))
+  交叉验证: miniconda base (/Users/muller/miniconda3/bin/python, torch 2.15.0)
+  容差    : atol=1e-4, rtol=1e-3
+
+----------------------------------------------------------------------------------------------------
+  【Java 侧】导出 + 落盘回读 + 推理 自洽性
+----------------------------------------------------------------------------------------------------
+  格式                          通过      失败      崩溃      跳过      总计   通过率
+  ONNX                       115      28       5       0     148    77.7%
+  AOT/AOTI                   138      10       0       0     148    93.2%
+  SafeTensors                142       6       0       0     148    95.9%
+  GGUF                       142       6       0       0     148    95.9%
+  TorchScript(.pt)           141       7       0       0     148    95.3%
+  Pickle(.pt)                141       7       0       0     148    95.3%
+  合计                         819      69                     888    92.2%
+
+----------------------------------------------------------------------------------------------------
+  【Python 侧交叉验证】(miniconda base)  —— 与 Java eager 基准逐元素比对
+----------------------------------------------------------------------------------------------------
+  格式                          通过      失败      跳过     可验证   覆盖率
+  ONNX                       115      18       0     133    89.9%
+  AOT/AOTI                   126       7       0     133    89.9%
+  SafeTensors                132       1       0     133    89.9%
+  GGUF                       132       1       0     133    89.9%
+  TorchScript(.pt)           129       4       0     133    89.9%
+  Pickle(.pt)                131       2       0     133    89.9%
+  合计                         765      33       0     798    95.9%
+
+----------------------------------------------------------------------------------------------------
+  【六格式全通过】Java 侧 6/6 通过 + Python 侧 6/6 交叉验证通过
+----------------------------------------------------------------------------------------------------
+  共 109 个模型六格式全绿：
+    bio/GeneExpressionMLP             bio/ProteinSeqEncoder             bio/TwinTowerPPI
+    ecommerce/DBMTL                   ecommerce/ESCM2                   ecommerce/MultiDomainCTR
+    ecommerce/SearchConversion        ecommerce/WLR                     fintech/FTTransformer
+    fintech/SequenceRiskModel         fintech/TabTransformer            knowledge_tracing/ATDKT
+    knowledge_tracing/ATKT            knowledge_tracing/ATKTFix         knowledge_tracing/DIMKT
+    knowledge_tracing/DKT             knowledge_tracing/DKTForget       knowledge_tracing/DKTPlus
+    knowledge_tracing/GKT             knowledge_tracing/LPKT            knowledge_tracing/MTKT
+    knowledge_tracing/PromptKT        knowledge_tracing/RKT             knowledge_tracing/RelationAttentionLayer
+    knowledge_tracing/SAINT           knowledge_tracing/SAINTPlusPlus   knowledge_tracing/SelfAttentionLayer
+    knowledge_tracing/SimpleKT        knowledge_tracing/SparseKT        knowledge_tracing/UKT
+    knowledge_tracing/layers/ConeAttentionknowledge_tracing/layers/DistanceBiasMultiHeadAttentionknowledge_tracing/layers/EraseAddGate
+    knowledge_tracing/layers/InteractionEmbeddingknowledge_tracing/layers/MultiHeadAttentionknowledge_tracing/layers/SAINTDecoderBlock
+    knowledge_tracing/layers/SAINTEncoderBlockknowledge_tracing/layers/TransformerLayerlive/LiveMultiTask
+    matching/ComirecDR                matching/ComirecSA                matching/DSSM
+    matching/DynamicRouter            matching/InterestExtractor        matching/MAMBA
+    matching/MAMBABlock               matching/MIND                     matching/MindCapsuleNetwork
+    matching/NARM                     matching/NCF                      matching/PointWiseFeedForward
+    matching/SASRec                   matching/SINE                     matching/YoutubeDNN
+    multi_task/AITM                   multi_task/AttentionLayer         multi_task/ESMM
+    multi_task/MMOE                   multi_task/MetaEmbedding          multi_task/MetaLinear
+    multi_task/OMoE                   multi_task/PLE                    multi_task/SharedBottom
+    multi_task/SingleTaskModel        news/NAML                         news/NPA
+    news/NRMS                         news/layers/NewsEncoder           news/layers/UserEncoder
+    pharma/DrugBAN                    pharma/GraphDrugEncoder           ranking/AFM
+    ranking/AFN                       ranking/AutoInt                   ranking/BST
+    ranking/BilinearInteraction       ranking/BridgeModule              ranking/DCN
+    ranking/DCNv2                     ranking/DIN                       ranking/DeepFFM
+    ranking/DeepFM                    ranking/EDCN                      ranking/FNFM
+    ranking/FNN                       ranking/FatDeepFFM                ranking/FiBiNet
+    ranking/FraudGNN                  ranking/GAT                       ranking/GCN
+    ranking/GraphAttentionLayer       ranking/GraphConvolution          ranking/GraphSAGE
+    ranking/HoFM                      ranking/MEMBA                     ranking/NFM
+    ranking/PNN                       ranking/RankingAUGRU              ranking/RankingAUGRUCell
+    ranking/RankingLR                 ranking/SAGEAggregator            ranking/SIM
+    ranking/SoftDecisionTree          ranking/WideDeep                  ranking/XDeepFM
+    ranking/XGBoostModel              shortvideo/D2Q                    shortvideo/PEPNet
+    shortvideo/WLR
+
+====================================================================================================
+  【待修模型清单】（放到最后解决，不影响其余模型跑通）
+====================================================================================================
+
+  ◆ ONNX  (33 个待修)
+    模型                                      状态      原因
+    bio/DnaSeqCnn                           崩溃      native SIGSEGV (JVM 崩溃)
+    generative/HLLM                         崩溃      native SIGSEGV (JVM 崩溃)
+    generative/HLLMTransformerBlock         失败      数值不一致: 最大绝对偏差=NaN (atol=0.000100000 rtol=0.00100000, 元素数=128)
+    generative/HSTU                         崩溃      native SIGSEGV (JVM 崩溃)
+    generative/LLM4Rec                      失败      java.lang.RuntimeException: Cannot insert a Tensor that requires grad as a constant. Consi...
+    generative/LLM4RecEncoderLayer          失败      ONNX Runtime 推理失败: Non-zero status code returned while running Reshape node. Name:'Reshape...
+    generative/OneRec                       失败      ATen 节点 'ListUnpack' 转换失败: ONNX 导出：不支持的 prim 节点 'ListUnpack'
+    generative/OneRecV2                     失败      ATen 节点 'ListUnpack' 转换失败: ONNX 导出：不支持的 prim 节点 'ListUnpack'
+    generative/OpenOneRec                   失败      ATen 节点 'ListUnpack' 转换失败: ONNX 导出：不支持的 prim 节点 'ListUnpack'
+    knowledge_tracing/AKT                   失败      加载 ONNX 模型失败: /tmp/mf_all/knowledge_tracing_AKT/model.onnx (java.lang.RuntimeException: Lo...
+    knowledge_tracing/CSKT                  失败      ATen 节点 'dropout' 转换失败: ONNX 导出：暂不支持训练模式下的 aten::dropout
+    knowledge_tracing/IEKT                  失败      ATen 节点 'unsafe_chunk' 转换失败: ONNX 导出：找不到 aten::unsafe_chunk 对应的 ONNX 算子
+    knowledge_tracing/QDKT                  失败      加载 ONNX 模型失败: /tmp/mf_all/knowledge_tracing_QDKT/model.onnx (java.lang.RuntimeException: L...
+    knowledge_tracing/RobustKT              失败      加载 ONNX 模型失败: /tmp/mf_all/knowledge_tracing_RobustKT/model.onnx (java.lang.RuntimeExceptio...
+    knowledge_tracing/SAKT                  失败      加载 ONNX 模型失败: /tmp/mf_all/knowledge_tracing_SAKT/model.onnx (java.lang.RuntimeException: L...
+    knowledge_tracing/SAKTUnified           失败      ATen 节点 'dropout' 转换失败: ONNX 导出：暂不支持训练模式下的 aten::dropout
+    knowledge_tracing/SKVMN                 失败      加载 ONNX 模型失败: /tmp/mf_all/knowledge_tracing_SKVMN/model.onnx (java.lang.RuntimeException: ...
+    knowledge_tracing/StableKT              失败      加载 ONNX 模型失败: /tmp/mf_all/knowledge_tracing_StableKT/model.onnx (java.lang.RuntimeExceptio...
+    knowledge_tracing/StableTransformerBlock失败      加载 ONNX 模型失败: /tmp/mf_all/knowledge_tracing_StableTransformerBlock/model.onnx (java.lang.R...
+    knowledge_tracing/layers/CosinePositionalEmbedding失败      ONNX Runtime 推理失败: Invalid input name: input_0
+    matching/DSSMSENET                      失败      数值不一致: 最大绝对偏差=3.258e-01 (atol=0.000100000 rtol=0.00100000, 元素数=4)
+    matching/GRU4Rec                        失败      加载 ONNX 模型失败: /tmp/mf_all/matching_GRU4Rec/model.onnx (java.lang.RuntimeException: Load mo...
+    matching/STAMP                          失败      加载 ONNX 模型失败: /tmp/mf_all/matching_STAMP/model.onnx (java.lang.RuntimeException: Load mode...
+    matching/YoutubeSBC                     失败      数值不一致: 最大绝对偏差=3.254e-01 (atol=0.000100000 rtol=0.00100000, 元素数=16)
+    news/DKN                                崩溃      native SIGSEGV (JVM 崩溃)
+    news/LSTUR                              失败      数值不一致: 最大绝对偏差=1.511e+00 (atol=0.000100000 rtol=0.00100000, 元素数=8)
+    pharma/DeepDTA                          崩溃      native SIGSEGV (JVM 崩溃)
+    pharma/MolTrans                         失败      加载 ONNX 模型失败: /tmp/mf_all/pharma_MolTrans/model.onnx (java.lang.RuntimeException: Load mod...
+    ranking/BSTEncoderLayer                 失败      The size of tensor a (4) must match the size of tensor b (2) at non-singleton dimension 3 ...
+    ranking/DIEN                            失败      数值不一致: 最大绝对偏差=5.431e-04 (atol=0.000100000 rtol=0.00100000, 元素数=4)
+    ranking/DINActivationUnit               失败      expand(CPUFloatType{[4, 1, 4, 8]}, size=[-1, 4, -1]): the number of sizes provided (3) mus...
+    ranking/ETA                             失败      加载 ONNX 模型失败: /tmp/mf_all/ranking_ETA/model.onnx (java.lang.RuntimeException: Load model f...
+    ranking/LNN                             失败      batch2 must be a 3D tensor Exception raised from common_checks_baddbmm_bmm at /Users/runne...
+
+  ◆ AOT/AOTI  (10 个待修)
+    模型                                      状态      原因
+    generative/LLM4Rec                      失败      java.lang.RuntimeException: Cannot insert a Tensor that requires grad as a constant. Consi...
+    knowledge_tracing/DKVMN                 失败      The size of tensor a (8) must match the size of tensor b (16) at non-singleton dimension 3...
+    knowledge_tracing/DeepIRT               失败      The size of tensor a (8) must match the size of tensor b (16) at non-singleton dimension 3...
+    knowledge_tracing/SKVMN                 失败      The size of tensor a (4) must match the size of tensor b (8) at non-singleton dimension 0 ...
+    knowledge_tracing/StableTransformerBlock失败      数值不一致: 最大绝对偏差=1.766e-02 (atol=0.000100000 rtol=0.00100000, 元素数=128)
+    ranking/BSTEncoderLayer                 失败      The size of tensor a (4) must match the size of tensor b (2) at non-singleton dimension 3 ...
+    ranking/DINActivationUnit               失败      expand(CPUFloatType{[4, 1, 4, 8]}, size=[-1, 4, -1]): the number of sizes provided (3) mus...
+    ranking/LNN                             失败      batch2 must be a 3D tensor Exception raised from common_checks_baddbmm_bmm at /Users/runne...
+    ranking/LiquidCell                      失败      The size of tensor a (8) must match the size of tensor b (16) at non-singleton dimension 0...
+    ranking/LiquidNetWork                   失败      The size of tensor a (8) must match the size of tensor b (16) at non-singleton dimension 0...
+
+  ◆ SafeTensors  (6 个待修)
+    模型                                      状态      原因
+    generative/LLM4Rec                      失败      数值不一致: 最大绝对偏差=1.610e-01 (atol=0.000100000 rtol=0.00100000, 元素数=4)
+    generative/TIGER                        失败      数值不一致: 最大绝对偏差=4.750e-02 (atol=0.000100000 rtol=0.00100000, 元素数=64)
+    ranking/BSTEncoderLayer                 失败      The size of tensor a (4) must match the size of tensor b (2) at non-singleton dimension 3 ...
+    ranking/DINActivationUnit               失败      expand(CPUFloatType{[4, 1, 4, 8]}, size=[-1, 4, -1]): the number of sizes provided (3) mus...
+    ranking/DeepFFMFieldFM                  失败      safetensors 导出：模块没有可导出的参数或 buffer
+    ranking/LNN                             失败      batch2 must be a 3D tensor Exception raised from common_checks_baddbmm_bmm at /Users/runne...
+
+  ◆ GGUF  (6 个待修)
+    模型                                      状态      原因
+    generative/LLM4Rec                      失败      数值不一致: 最大绝对偏差=1.610e-01 (atol=0.000100000 rtol=0.00100000, 元素数=4)
+    generative/TIGER                        失败      数值不一致: 最大绝对偏差=4.750e-02 (atol=0.000100000 rtol=0.00100000, 元素数=64)
+    ranking/BSTEncoderLayer                 失败      The size of tensor a (4) must match the size of tensor b (2) at non-singleton dimension 3 ...
+    ranking/DINActivationUnit               失败      expand(CPUFloatType{[4, 1, 4, 8]}, size=[-1, 4, -1]): the number of sizes provided (3) mus...
+    ranking/DeepFFMFieldFM                  失败      GGUF 导出：模块没有可导出的参数或 buffer
+    ranking/LNN                             失败      batch2 must be a 3D tensor Exception raised from common_checks_baddbmm_bmm at /Users/runne...
+
+  ◆ TorchScript(.pt)  (7 个待修)
+    模型                                      状态      原因
+    generative/LLM4Rec                      失败      java.lang.RuntimeException: Cannot insert a Tensor that requires grad as a constant. Consi...
+    knowledge_tracing/StableTransformerBlock失败      数值不一致: 最大绝对偏差=1.766e-02 (atol=0.000100000 rtol=0.00100000, 元素数=128)
+    ranking/BSTEncoderLayer                 失败      The size of tensor a (4) must match the size of tensor b (2) at non-singleton dimension 3 ...
+    ranking/DINActivationUnit               失败      expand(CPUFloatType{[4, 1, 4, 8]}, size=[-1, 4, -1]): the number of sizes provided (3) mus...
+    ranking/LNN                             失败      batch2 must be a 3D tensor Exception raised from common_checks_baddbmm_bmm at /Users/runne...
+    ranking/LiquidCell                      失败      The size of tensor a (8) must match the size of tensor b (16) at non-singleton dimension 0...
+    ranking/LiquidNetWork                   失败      The size of tensor a (8) must match the size of tensor b (16) at non-singleton dimension 0...
+
+  ◆ Pickle(.pt)  (7 个待修)
+    模型                                      状态      原因
+    generative/HLLM                         失败      数值不一致: 最大绝对偏差=NaN (atol=0.000100000 rtol=0.00100000, 元素数=1024)
+    generative/LLM4Rec                      失败      数值不一致: 最大绝对偏差=1.610e-01 (atol=0.000100000 rtol=0.00100000, 元素数=4)
+    generative/TIGER                        失败      数值不一致: 最大绝对偏差=4.750e-02 (atol=0.000100000 rtol=0.00100000, 元素数=64)
+    knowledge_tracing/SKVMN                 失败      数值不一致: 最大绝对偏差=1.072e-03 (atol=0.000100000 rtol=0.00100000, 元素数=4)
+    ranking/BSTEncoderLayer                 失败      The size of tensor a (4) must match the size of tensor b (2) at non-singleton dimension 3 ...
+    ranking/DINActivationUnit               失败      expand(CPUFloatType{[4, 1, 4, 8]}, size=[-1, 4, -1]): the number of sizes provided (3) mus...
+    ranking/LNN                             失败      batch2 must be a 3D tensor Exception raised from common_checks_baddbmm_bmm at /Users/runne...
+
+====================================================================================================
+  【Python 交叉验证失败清单】
+====================================================================================================
+
+  ◆ ONNX  (18 个)
+    模型                                      原因
+    generative_HLLMTransformerBlock         最大绝对偏差=nan
+    generative_LLM4RecEncoderLayer          Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running Reshape ...
+    knowledge_tracing_AKT                   Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/knowledge_tracing_AKT/mo...
+    knowledge_tracing_QDKT                  Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/knowledge_tracing_QDKT/m...
+    knowledge_tracing_RobustKT              Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/knowledge_tracing_Robust...
+    knowledge_tracing_SAKT                  Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/knowledge_tracing_SAKT/m...
+    knowledge_tracing_SKVMN                 Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/knowledge_tracing_SKVMN/...
+    knowledge_tracing_StableKT              Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/knowledge_tracing_Stable...
+    knowledge_tracing_StableTransformerBlockFail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/knowledge_tracing_Stable...
+    knowledge_tracing_layers_CosinePositionalEmbeddingInvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Invalid input name: input_0
+    matching_DSSMSENET                      最大绝对偏差=3.258e-01
+    matching_GRU4Rec                        Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/matching_GRU4Rec/model.o...
+    matching_STAMP                          Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/matching_STAMP/model.onn...
+    matching_YoutubeSBC                     最大绝对偏差=3.254e-01
+    news_LSTUR                              最大绝对偏差=1.511e+00
+    pharma_MolTrans                         Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/pharma_MolTrans/model.on...
+    ranking_DIEN                            最大绝对偏差=5.431e-04
+    ranking_ETA                             Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mf_all/ranking_ETA/model.onnx f...
+
+  ◆ AOT/AOTI  (7 个)
+    模型                                      原因
+    generative_HLLMTransformerBlock         最大绝对偏差=nan
+    knowledge_tracing_DKVMN                 RuntimeError:  The size of tensor a (8) must match the size of tensor b (16) at non-single...
+    knowledge_tracing_DeepIRT               RuntimeError:  The size of tensor a (8) must match the size of tensor b (16) at non-single...
+    knowledge_tracing_SKVMN                 RuntimeError:  The size of tensor a (4) must match the size of tensor b (8) at non-singlet...
+    knowledge_tracing_StableTransformerBlock最大绝对偏差=1.766e-02
+    ranking_LiquidCell                      RuntimeError:  The size of tensor a (8) must match the size of tensor b (16) at non-single...
+    ranking_LiquidNetWork                   RuntimeError:  The size of tensor a (8) must match the size of tensor b (16) at non-single...
+
+  ◆ SafeTensors  (1 个)
+    模型                                      原因
+    ranking_DeepFFMFieldFM                  FileNotFoundError: 缺少 config.json
+
+  ◆ GGUF  (1 个)
+    模型                                      原因
+    ranking_DeepFFMFieldFM                  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/mf_all/ranking_DeepFFMFieldF...
+
+  ◆ TorchScript(.pt)  (4 个)
+    模型                                      原因
+    generative_HLLMTransformerBlock         最大绝对偏差=nan
+    knowledge_tracing_StableTransformerBlock最大绝对偏差=1.766e-02
+    ranking_LiquidCell                      RuntimeError:  The size of tensor a (8) must match the size of tensor b (16) at non-single...
+    ranking_LiquidNetWork                   RuntimeError:  The size of tensor a (8) must match the size of tensor b (16) at non-single...
+
+  ◆ Pickle(.pt)  (2 个)
+    模型                                      原因
+    knowledge_tracing_layers_CosinePositionalEmbeddingValueError: pickle 里没有张量
+    ranking_DeepFFMFieldFM                  ValueError: pickle 里没有张量
+
+====================================================================================================
+  【根因归类】
+====================================================================================================
+
+  A. native SIGSEGV（JVM 崩溃，libtorch jit::Node::addInput）  —— 5 个模型 / 5 格
+    模型: bio/DnaSeqCnn, generative/HLLM, generative/HSTU, news/DKN, pharma/DeepDTA
+
+  B. tracer 常量插入失败（子模块未 register_module）  —— 1 个模型 / 3 格
+    模型: generative/LLM4Rec
+
+  C. 形状 / 维度不匹配（模型 bug 或用例输入维度错）  —— 8 个模型 / 25 格
+    模型: knowledge_tracing/DKVMN, knowledge_tracing/DeepIRT, knowledge_tracing/SKVMN, ranking/BSTEncoderLayer, ranking/DINActivationUnit, ranking/LNN, ranking/LiquidCell, ranking/LiquidNetWork
+
+  D. 数值偏差（train/eval 模式、Dropout/BatchNorm 状态）  —— 10 个模型 / 15 格
+    模型: generative/HLLM, generative/HLLMTransformerBlock, generative/LLM4Rec, generative/TIGER, knowledge_tracing/SKVMN, knowledge_tracing/StableTransformerBlock, matching/DSSMSENET, matching/YoutubeSBC, news/LSTUR, ranking/DIEN
+
+  E. ONNX 算子覆盖不足（导出器不支持的 aten 节点）  —— 6 个模型 / 6 格
+    模型: generative/OneRec, generative/OneRecV2, generative/OpenOneRec, knowledge_tracing/CSKT, knowledge_tracing/IEKT, knowledge_tracing/SAKTUnified
+
+  F. ONNX Runtime 拒绝加载/推理（模型非法或算子缺失）  —— 13 个模型 / 13 格
+    模型: generative/LLM4RecEncoderLayer, knowledge_tracing/AKT, knowledge_tracing/QDKT, knowledge_tracing/RobustKT, knowledge_tracing/SAKT, knowledge_tracing/SKVMN, knowledge_tracing/StableKT, knowledge_tracing/StableTransformerBlock, knowledge_tracing/layers/CosinePositionalEmbedding, matching/GRU4Rec, matching/STAMP, pharma/MolTrans, ranking/ETA
+
+  G. 无参数模块（权重容器格式不适用）  —— 1 个模型 / 2 格
+    模型: ranking/DeepFFMFieldFM
+
+====================================================================================================

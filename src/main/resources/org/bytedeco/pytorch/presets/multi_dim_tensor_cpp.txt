@@ -1,0 +1,815 @@
+namespace at {
+namespace detail {
+
+inline Tensor tensor_md_2d_uint8(const std::vector<std::vector<uint8_t>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_uint8_opt(const std::vector<std::vector<uint8_t>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kByte);
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).to(opts).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_int16(const std::vector<std::vector<int16_t>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<int16_t> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kShort)).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_int16_opt(const std::vector<std::vector<int16_t>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<int16_t> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kShort);
+    return at::tensor(flat, TensorOptions().dtype(at::kShort)).to(opts).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_int32(const std::vector<std::vector<int32_t>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<int32_t> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kInt)).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_int32_opt(const std::vector<std::vector<int32_t>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<int32_t> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kInt);
+    return at::tensor(flat, TensorOptions().dtype(at::kInt)).to(opts).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_int64(const std::vector<std::vector<int64_t>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<int64_t> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kLong)).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_int64_opt(const std::vector<std::vector<int64_t>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<int64_t> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kLong);
+    return at::tensor(flat, TensorOptions().dtype(at::kLong)).to(opts).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_float(const std::vector<std::vector<float>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<float> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kFloat)).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_float_opt(const std::vector<std::vector<float>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<float> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kFloat);
+    return at::tensor(flat, TensorOptions().dtype(at::kFloat)).to(opts).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_double(const std::vector<std::vector<double>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<double> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kDouble)).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_double_opt(const std::vector<std::vector<double>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<double> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kDouble);
+    return at::tensor(flat, TensorOptions().dtype(at::kDouble)).to(opts).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_bool(const std::vector<std::vector<bool>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v ? static_cast<uint8_t>(1) : static_cast<uint8_t>(0));
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).to(at::kBool).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_2d_bool_opt(const std::vector<std::vector<bool>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1);
+    for (const auto& r : values) for (auto v : r) flat.push_back(v ? static_cast<uint8_t>(1) : static_cast<uint8_t>(0));
+    TensorOptions opts = options;
+    if (!opts.has_dtype()) { opts = opts.dtype(at::kBool); }
+    return at::tensor(flat, TensorOptions(opts).dtype(at::kByte)).to(opts).reshape({d0, d1});
+}
+
+inline Tensor tensor_md_3d_uint8(const std::vector<std::vector<std::vector<uint8_t>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_uint8_opt(const std::vector<std::vector<std::vector<uint8_t>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kByte);
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).to(opts).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_int16(const std::vector<std::vector<std::vector<int16_t>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<int16_t> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kShort)).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_int16_opt(const std::vector<std::vector<std::vector<int16_t>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<int16_t> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kShort);
+    return at::tensor(flat, TensorOptions().dtype(at::kShort)).to(opts).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_int32(const std::vector<std::vector<std::vector<int32_t>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<int32_t> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kInt)).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_int32_opt(const std::vector<std::vector<std::vector<int32_t>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<int32_t> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kInt);
+    return at::tensor(flat, TensorOptions().dtype(at::kInt)).to(opts).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_int64(const std::vector<std::vector<std::vector<int64_t>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<int64_t> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kLong)).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_int64_opt(const std::vector<std::vector<std::vector<int64_t>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<int64_t> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kLong);
+    return at::tensor(flat, TensorOptions().dtype(at::kLong)).to(opts).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_float(const std::vector<std::vector<std::vector<float>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<float> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kFloat)).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_float_opt(const std::vector<std::vector<std::vector<float>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<float> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kFloat);
+    return at::tensor(flat, TensorOptions().dtype(at::kFloat)).to(opts).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_double(const std::vector<std::vector<std::vector<double>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<double> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kDouble)).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_double_opt(const std::vector<std::vector<std::vector<double>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<double> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kDouble);
+    return at::tensor(flat, TensorOptions().dtype(at::kDouble)).to(opts).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_bool(const std::vector<std::vector<std::vector<bool>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v ? static_cast<uint8_t>(1) : static_cast<uint8_t>(0));
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).to(at::kBool).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_3d_bool_opt(const std::vector<std::vector<std::vector<bool>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2);
+    for (const auto& m : values) for (const auto& r : m) for (auto v : r) flat.push_back(v ? static_cast<uint8_t>(1) : static_cast<uint8_t>(0));
+    TensorOptions opts = options;
+    if (!opts.has_dtype()) { opts = opts.dtype(at::kBool); }
+    return at::tensor(flat, TensorOptions(opts).dtype(at::kByte)).to(opts).reshape({d0, d1, d2});
+}
+
+inline Tensor tensor_md_4d_uint8(const std::vector<std::vector<std::vector<std::vector<uint8_t>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_uint8_opt(const std::vector<std::vector<std::vector<std::vector<uint8_t>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kByte);
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).to(opts).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_int16(const std::vector<std::vector<std::vector<std::vector<int16_t>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<int16_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kShort)).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_int16_opt(const std::vector<std::vector<std::vector<std::vector<int16_t>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<int16_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kShort);
+    return at::tensor(flat, TensorOptions().dtype(at::kShort)).to(opts).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_int32(const std::vector<std::vector<std::vector<std::vector<int32_t>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<int32_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kInt)).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_int32_opt(const std::vector<std::vector<std::vector<std::vector<int32_t>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<int32_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kInt);
+    return at::tensor(flat, TensorOptions().dtype(at::kInt)).to(opts).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_int64(const std::vector<std::vector<std::vector<std::vector<int64_t>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<int64_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kLong)).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_int64_opt(const std::vector<std::vector<std::vector<std::vector<int64_t>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<int64_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kLong);
+    return at::tensor(flat, TensorOptions().dtype(at::kLong)).to(opts).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_float(const std::vector<std::vector<std::vector<std::vector<float>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<float> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kFloat)).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_float_opt(const std::vector<std::vector<std::vector<std::vector<float>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<float> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kFloat);
+    return at::tensor(flat, TensorOptions().dtype(at::kFloat)).to(opts).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_double(const std::vector<std::vector<std::vector<std::vector<double>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<double> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kDouble)).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_double_opt(const std::vector<std::vector<std::vector<std::vector<double>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<double> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kDouble);
+    return at::tensor(flat, TensorOptions().dtype(at::kDouble)).to(opts).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_bool(const std::vector<std::vector<std::vector<std::vector<bool>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v ? static_cast<uint8_t>(1) : static_cast<uint8_t>(0));
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).to(at::kBool).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_4d_bool_opt(const std::vector<std::vector<std::vector<std::vector<bool>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3);
+    for (const auto& a : values) for (const auto& m : a) for (const auto& r : m) for (auto v : r) flat.push_back(v ? static_cast<uint8_t>(1) : static_cast<uint8_t>(0));
+    TensorOptions opts = options;
+    if (!opts.has_dtype()) { opts = opts.dtype(at::kBool); }
+    return at::tensor(flat, TensorOptions(opts).dtype(at::kByte)).to(opts).reshape({d0, d1, d2, d3});
+}
+
+inline Tensor tensor_md_5d_uint8(const std::vector<std::vector<std::vector<std::vector<std::vector<uint8_t>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_uint8_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<uint8_t>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kByte);
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).to(opts).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_int16(const std::vector<std::vector<std::vector<std::vector<std::vector<int16_t>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<int16_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kShort)).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_int16_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<int16_t>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<int16_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kShort);
+    return at::tensor(flat, TensorOptions().dtype(at::kShort)).to(opts).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_int32(const std::vector<std::vector<std::vector<std::vector<std::vector<int32_t>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<int32_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kInt)).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_int32_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<int32_t>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<int32_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kInt);
+    return at::tensor(flat, TensorOptions().dtype(at::kInt)).to(opts).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_int64(const std::vector<std::vector<std::vector<std::vector<std::vector<int64_t>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<int64_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kLong)).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_int64_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<int64_t>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<int64_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kLong);
+    return at::tensor(flat, TensorOptions().dtype(at::kLong)).to(opts).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_float(const std::vector<std::vector<std::vector<std::vector<std::vector<float>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<float> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kFloat)).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_float_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<float>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<float> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kFloat);
+    return at::tensor(flat, TensorOptions().dtype(at::kFloat)).to(opts).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_double(const std::vector<std::vector<std::vector<std::vector<std::vector<double>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<double> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kDouble)).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_double_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<double>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<double> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kDouble);
+    return at::tensor(flat, TensorOptions().dtype(at::kDouble)).to(opts).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_bool(const std::vector<std::vector<std::vector<std::vector<std::vector<bool>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v ? static_cast<uint8_t>(1) : static_cast<uint8_t>(0));
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).to(at::kBool).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_5d_bool_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<bool>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& m : b) for (const auto& r : m) for (auto v : r) flat.push_back(v ? static_cast<uint8_t>(1) : static_cast<uint8_t>(0));
+    TensorOptions opts = options;
+    if (!opts.has_dtype()) { opts = opts.dtype(at::kBool); }
+    return at::tensor(flat, TensorOptions(opts).dtype(at::kByte)).to(opts).reshape({d0, d1, d2, d3, d4});
+}
+
+inline Tensor tensor_md_6d_uint8(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<uint8_t>>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_uint8_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<uint8_t>>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kByte);
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).to(opts).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_int16(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<int16_t>>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<int16_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kShort)).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_int16_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<int16_t>>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<int16_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kShort);
+    return at::tensor(flat, TensorOptions().dtype(at::kShort)).to(opts).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_int32(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<int32_t>>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<int32_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kInt)).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_int32_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<int32_t>>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<int32_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kInt);
+    return at::tensor(flat, TensorOptions().dtype(at::kInt)).to(opts).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_int64(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<int64_t>>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<int64_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kLong)).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_int64_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<int64_t>>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<int64_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kLong);
+    return at::tensor(flat, TensorOptions().dtype(at::kLong)).to(opts).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_float(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<float>>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<float> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kFloat)).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_float_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<float>>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<float> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kFloat);
+    return at::tensor(flat, TensorOptions().dtype(at::kFloat)).to(opts).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_double(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<double>>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<double> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    return at::tensor(flat, TensorOptions().dtype(at::kDouble)).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_double_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<double>>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<double> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v);
+    TensorOptions opts = options.has_dtype() ? options : options.dtype(at::kDouble);
+    return at::tensor(flat, TensorOptions().dtype(at::kDouble)).to(opts).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_bool(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<bool>>>>>>& values) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v ? static_cast<uint8_t>(1) : static_cast<uint8_t>(0));
+    return at::tensor(flat, TensorOptions().dtype(at::kByte)).to(at::kBool).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+inline Tensor tensor_md_6d_bool_opt(const std::vector<std::vector<std::vector<std::vector<std::vector<std::vector<bool>>>>>>& values, const TensorOptions& options) {
+    int64_t d0 = (int64_t)values.size();
+    int64_t d1 = values.empty() ? 0 : (int64_t)values[0].size();
+    int64_t d2 = (d1 == 0) ? 0 : (int64_t)values[0][0].size();
+    int64_t d3 = (d2 == 0) ? 0 : (int64_t)values[0][0][0].size();
+    int64_t d4 = (d3 == 0) ? 0 : (int64_t)values[0][0][0][0].size();
+    int64_t d5 = (d4 == 0) ? 0 : (int64_t)values[0][0][0][0][0].size();
+    std::vector<uint8_t> flat;
+    flat.reserve(d0 * d1 * d2 * d3 * d4 * d5);
+    for (const auto& a : values) for (const auto& b : a) for (const auto& c : b) for (const auto& d : c) for (const auto& r : d) for (auto v : r) flat.push_back(v ? static_cast<uint8_t>(1) : static_cast<uint8_t>(0));
+    TensorOptions opts = options;
+    if (!opts.has_dtype()) { opts = opts.dtype(at::kBool); }
+    return at::tensor(flat, TensorOptions(opts).dtype(at::kByte)).to(opts).reshape({d0, d1, d2, d3, d4, d5});
+}
+
+} // namespace detail
+} // namespace at

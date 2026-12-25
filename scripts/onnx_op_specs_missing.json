@@ -1,0 +1,6246 @@
+{
+ "_convolution": {
+  "aten": {
+   "num_args": 13,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "dilations",
+      "ints",
+      [
+       1,
+       1
+      ]
+     ],
+     [
+      "group",
+      "int",
+      1
+     ],
+     [
+      "kernel_shape",
+      "ints",
+      [
+       3,
+       3
+      ]
+     ],
+     [
+      "pads",
+      "ints",
+      [
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      "strides",
+      "ints",
+      [
+       1,
+       1
+      ]
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Conv"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "_log_softmax": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "LogSoftmax"
+   },
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "inputs": [
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "_reshape_from_tensor": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     3,
+     2
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "_unique2": {
+  "aten": {
+   "num_args": 4,
+   "num_returns": 3,
+   "overload": "",
+   "return_types": [
+    "Tensor",
+    "Tensor",
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "sorted",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 4,
+    "op": "Unique"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0.0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "_weight_norm": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axes",
+      "ints",
+      [
+       1
+      ]
+     ],
+     [
+      "keepdims",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceL2"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Div"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "adaptive_avg_pool1d": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "kernel_shape",
+      "ints",
+      [
+       2
+      ]
+     ],
+     [
+      "strides",
+      "ints",
+      [
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "AveragePool"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "atleast_1d": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "atleast_2d": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "atleast_3d": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "binary_cross_entropy_with_logits": {
+  "aten": {
+   "num_args": 5,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     1.0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     1.0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Sigmoid"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Log"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K0",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K1",
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Log"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A1",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#5",
+     "#6"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7"
+    ],
+    "nout": 1,
+    "op": "Neg"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#8"
+    ],
+    "nout": 1,
+    "op": "ReduceMean"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#10",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#9",
+     "#11"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "bitwise_left_shift": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "Tensor",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 2.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K0",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Pow"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      7
+     ]
+    ],
+    "inputs": [
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   }
+  ]
+ },
+ "bitwise_right_shift": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "Tensor",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 2.0,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K0",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Pow"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      7
+     ]
+    ],
+    "inputs": [
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Less"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      7
+     ]
+    ],
+    "inputs": [
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#5",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Div"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#6",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   }
+  ]
+ },
+ "broadcast_to": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     2,
+     3
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": -1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     2,
+     3
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     2,
+     3
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [
+        1
+       ],
+       "dims": [
+        1
+       ],
+       "dtype": "int64"
+      }
+     ]
+    ],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "ConstantOfShape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K2",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Equal"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "#1",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Where"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Expand"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#6",
+     "K4"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#5",
+     "#7"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "cross_entropy_loss": {
+  "aten": {
+   "num_args": 6,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     0,
+     1
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "ignore_index",
+      "int",
+      -100
+     ],
+     [
+      "reduction",
+      "str",
+      "mean"
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "SoftmaxCrossEntropyLoss"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "dropout_": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.5,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": true,
+    "dims": [],
+    "dtype": "bool"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "K0",
+     "K1"
+    ],
+    "nout": 2,
+    "op": "Dropout"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#0.0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0.0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "expand_as": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Expand"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "fake_quantize_per_tensor_affine": {
+  "aten": {
+   "num_args": 5,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.1,
+    "dims": [],
+    "dtype": "float64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      3
+     ]
+    ],
+    "inputs": [
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#1",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "QuantizeLinear"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "#1",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "DequantizeLinear"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#4",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "#5"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "grid_sampler": {
+  "aten": {
+   "num_args": 5,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "align_corners",
+      "int",
+      0
+     ],
+     [
+      "mode",
+      "str",
+      "bilinear"
+     ],
+     [
+      "padding_mode",
+      "str",
+      "zeros"
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "GridSample"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "hardshrink": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.5,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.5,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Greater"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Neg"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Less"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Or"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#5",
+     "@A0",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Where"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#6",
+     "#8"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "hardtanh": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": -1.0,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 1.0,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "K0",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Clip"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "im2col": {
+  "aten": {
+   "num_args": 5,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 2,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 3,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     [
+      0,
+      1
+     ]
+    ],
+    "dims": [
+     1,
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1,
+     1
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     [
+      0,
+      1
+     ]
+    ],
+    "dims": [
+     1,
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1,
+     1
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 4,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dims": [
+     8
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#2",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#4",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K4",
+     "#5",
+     "K5"
+    ],
+    "nout": 1,
+    "op": "Range"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#6",
+     "K6"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "K7",
+     "K8"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7",
+     "#8"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "K9"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#10",
+     "K10"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K11",
+     "#11",
+     "K12"
+    ],
+    "nout": 1,
+    "op": "Range"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#12",
+     "K13"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "K14",
+     "K15"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#13",
+     "#14"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#16",
+     "K16"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#18",
+     "K17"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#19",
+     "K18"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#17",
+     "K19"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#20",
+     "K20"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#21",
+     "#22",
+     "K21"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "K22"
+    ],
+    "nout": 1,
+    "op": "Pad"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      2
+     ]
+    ],
+    "inputs": [
+     "#24",
+     "#9"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      4
+     ]
+    ],
+    "inputs": [
+     "#25",
+     "#15"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       0,
+       1,
+       2,
+       4,
+       3,
+       5
+      ]
+     ]
+    ],
+    "inputs": [
+     "#26"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#27",
+     "#23"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#29",
+     "K23"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#28",
+     "#30"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "index_put": {
+  "aten": {
+   "num_args": 4,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     9223372036854775807
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K1",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K3",
+     "K4",
+     "K5"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#0",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A1",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#1",
+     "#5"
+    ],
+    "nout": 1,
+    "op": "ScatterND"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7",
+     "K6"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#6",
+     "#8"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "isinf": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      11
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "IsInf"
+   }
+  ]
+ },
+ "isnan": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "IsNaN"
+   }
+  ]
+ },
+ "lerp": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "Tensor",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.5,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 1.0,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A1",
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A2",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Less"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A2",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K1",
+     "@A2"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A1",
+     "#5"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "#3",
+     "#6"
+    ],
+    "nout": 1,
+    "op": "Where"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#8",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7",
+     "#9"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "linalg_det": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Det"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "linear": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "inputs": [
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "MatMul"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "log10": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     2.3025851249694824
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Log"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Div"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "log2": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.6931471824645996,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Log"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Div"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "log_sigmoid": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Sigmoid"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Log"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "logical_and": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "And"
+   }
+  ]
+ },
+ "logical_not": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Not"
+   }
+  ]
+ },
+ "logical_or": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Or"
+   }
+  ]
+ },
+ "logical_xor": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Xor"
+   }
+  ]
+ },
+ "logit": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 1.0,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "K0",
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Div"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Log"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "movedim": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "mse_loss": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#2"
+    ],
+    "nout": 1,
+    "op": "ReduceMean"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#4",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "#5"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "nan_to_num": {
+  "aten": {
+   "num_args": 4,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     0.0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     0.0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     3.4028234663852886e+38
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     0.0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     -3.4028234663852886e+38
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "IsNaN"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "K0",
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Where"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      11
+     ]
+    ],
+    "inputs": [
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2"
+    ],
+    "nout": 1,
+    "op": "IsInf"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Greater"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#5",
+     "#6"
+    ],
+    "nout": 1,
+    "op": "And"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7",
+     "K2",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Where"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      11
+     ]
+    ],
+    "inputs": [
+     "#8"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#9"
+    ],
+    "nout": 1,
+    "op": "IsInf"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#8",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Less"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "#10"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      9
+     ]
+    ],
+    "inputs": [
+     "#11"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#12",
+     "#13"
+    ],
+    "nout": 1,
+    "op": "And"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#14",
+     "K4",
+     "#8"
+    ],
+    "nout": 1,
+    "op": "Where"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#16",
+     "K5"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#15",
+     "#17"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "nll_loss": {
+  "aten": {
+   "num_args": 5,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     0,
+     1
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "ignore_index",
+      "int",
+      -100
+     ],
+     [
+      "reduction",
+      "str",
+      "mean"
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "NegativeLogLikelihoodLoss"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "numpy_T": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "pairwise_distance": {
+  "aten": {
+   "num_args": 5,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 2.0,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 9.999999974752427e-07,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     1.0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": 2.0,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "K0",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K2",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Div"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Pow"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ],
+     [
+      "noop_with_empty_axes",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#3",
+     "K4"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#4",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Pow"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#6",
+     "K5"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#5",
+     "#7"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "pixel_shuffle": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "blocksize",
+      "int",
+      2
+     ],
+     [
+      "mode",
+      "str",
+      "CRD"
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "DepthToSpace"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "pixel_unshuffle": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     -1,
+     4,
+     4,
+     2,
+     4,
+     2
+    ],
+    "dims": [
+     6
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1,
+     16,
+     4,
+     4
+    ],
+    "dims": [
+     4
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       0,
+       1,
+       3,
+       5,
+       2,
+       4
+      ]
+     ]
+    ],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "reflection_pad1d": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     1,
+     1
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 3,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 2,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     1,
+     1
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1,
+     2
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -9223372036854775807
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#0",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K2",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      7
+     ]
+    ],
+    "inputs": [
+     "K4"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [
+        0
+       ],
+       "dims": [
+        1
+       ],
+       "dtype": "int64"
+      }
+     ]
+    ],
+    "inputs": [
+     "#3"
+    ],
+    "nout": 1,
+    "op": "ConstantOfShape"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#4",
+     "#5"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#6",
+     "K5"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7",
+     "K6",
+     "K7",
+     "K8",
+     "K9"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "inputs": [
+     "#8"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#9",
+     "K10"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      7
+     ]
+    ],
+    "inputs": [
+     "#10"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "mode",
+      "str",
+      "reflect"
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "#11"
+    ],
+    "nout": 1,
+    "op": "Pad"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#13",
+     "K11"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#12",
+     "#14"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "replication_pad1d": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     1,
+     1
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 3,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 2,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     1,
+     1
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1,
+     2
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -9223372036854775807
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#0",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K2",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      7
+     ]
+    ],
+    "inputs": [
+     "K4"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "value",
+      "tensor",
+      {
+       "data": [
+        0
+       ],
+       "dims": [
+        1
+       ],
+       "dtype": "int64"
+      }
+     ]
+    ],
+    "inputs": [
+     "#3"
+    ],
+    "nout": 1,
+    "op": "ConstantOfShape"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#4",
+     "#5"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#6",
+     "K5"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7",
+     "K6",
+     "K7",
+     "K8",
+     "K9"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "inputs": [
+     "#8"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "allowzero",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#9",
+     "K10"
+    ],
+    "nout": 1,
+    "op": "Reshape"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      7
+     ]
+    ],
+    "inputs": [
+     "#10"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "mode",
+      "str",
+      "edge"
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "#11"
+    ],
+    "nout": 1,
+    "op": "Pad"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#13",
+     "K11"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#12",
+     "#14"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "rrelu": {
+  "aten": {
+   "num_args": 5,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "alpha",
+      "float",
+      0.2290000021457672
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "LeakyRelu"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "sort": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 2,
+   "overload": "",
+   "return_types": [
+    "Tensor",
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     -1
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      -1
+     ],
+     [
+      "largest",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "#1"
+    ],
+    "nout": 2,
+    "op": "TopK"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2.0",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "square": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "std": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 1.0,
+    "dims": [],
+    "dtype": "float32"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceMean"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#1"
+    ],
+    "nout": 1,
+    "op": "ReduceProd"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#4"
+    ],
+    "nout": 1,
+    "op": "ReduceMean"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#5",
+     "#6"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#6",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7",
+     "#8"
+    ],
+    "nout": 1,
+    "op": "Div"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#9"
+    ],
+    "nout": 1,
+    "op": "Sqrt"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#11",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#10",
+     "#12"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "stft": {
+  "aten": {
+   "num_args": 9,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "dims": [
+     4
+    ],
+    "dtype": "float32"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 4,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "onesided",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "K1",
+     "#0",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "STFT"
+   },
+   {
+    "attrs": [
+     [
+      "perm",
+      "ints",
+      [
+       0,
+       2,
+       1,
+       3
+      ]
+     ]
+    ],
+    "inputs": [
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Transpose"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "#4"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "tensor_split": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "List[Tensor]"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 2,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 2,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 2,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 1,
+    "dims": [],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "K0",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#1",
+     "#0"
+    ],
+    "nout": 1,
+    "op": "Gather"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Div"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K4"
+    ],
+    "nout": 1,
+    "op": "Mod"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#4",
+     "#5"
+    ],
+    "nout": 1,
+    "op": "Tile"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "K5",
+     "K6"
+    ],
+    "nout": 1,
+    "op": "Unsqueeze"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#7",
+     "#5"
+    ],
+    "nout": 1,
+    "op": "Sub"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#3",
+     "#8"
+    ],
+    "nout": 1,
+    "op": "Tile"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#6",
+     "#9"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "#10"
+    ],
+    "nout": 1,
+    "op": "SplitToSequence"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#11",
+     "K7"
+    ],
+    "nout": 1,
+    "op": "SequenceAt"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#11",
+     "K8"
+    ],
+    "nout": 1,
+    "op": "SequenceAt"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#14",
+     "K9"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#12",
+     "#15"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#13",
+     "#15"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "to": {
+  "aten": {
+   "num_args": 6,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "true_divide": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "Tensor",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "Div"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "type_as": {
+  "aten": {
+   "num_args": 2,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "#1"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "unique_dim": {
+  "aten": {
+   "num_args": 5,
+   "num_returns": 3,
+   "overload": "",
+   "return_types": [
+    "Tensor",
+    "Tensor",
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ],
+     [
+      "sorted",
+      "int",
+      1
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 4,
+    "op": "Unique"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0.0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "unsafe_chunk": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "List[Tensor]"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     2,
+     2
+    ],
+    "dims": [
+     2
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     "K0"
+    ],
+    "nout": 2,
+    "op": "Split"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "K1"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0.0",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0.1",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "upsample_nearest1d": {
+  "aten": {
+   "num_args": 3,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     2
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     0
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": [
+     8
+    ],
+    "dims": [
+     1
+    ],
+    "dtype": "int64"
+   },
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "Shape"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#0",
+     "K0",
+     "K1",
+     "K2"
+    ],
+    "nout": 1,
+    "op": "Slice"
+   },
+   {
+    "attrs": [
+     [
+      "to",
+      "int",
+      7
+     ]
+    ],
+    "inputs": [
+     "K3"
+    ],
+    "nout": 1,
+    "op": "Cast"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#1",
+     "#2"
+    ],
+    "nout": 1,
+    "op": "Concat"
+   },
+   {
+    "attrs": [
+     [
+      "coordinate_transformation_mode",
+      "str",
+      "asymmetric"
+     ],
+     [
+      "cubic_coeff_a",
+      "float",
+      -0.75
+     ],
+     [
+      "mode",
+      "str",
+      "nearest"
+     ],
+     [
+      "nearest_mode",
+      "str",
+      "floor"
+     ]
+    ],
+    "inputs": [
+     "@A0",
+     null,
+     null,
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Resize"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#5",
+     "K4"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#4",
+     "#6"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ },
+ "vstack": {
+  "aten": {
+   "num_args": 1,
+   "num_returns": 1,
+   "overload": "",
+   "return_types": [
+    "Tensor"
+   ]
+  },
+  "consts": [
+   {
+    "data": 0.0,
+    "dims": [],
+    "dtype": "float32"
+   }
+  ],
+  "steps": [
+   {
+    "attrs": [],
+    "inputs": [
+     "@A0",
+     "@A1"
+    ],
+    "nout": 1,
+    "op": "SequenceConstruct"
+   },
+   {
+    "attrs": [
+     [
+      "axis",
+      "int",
+      0
+     ],
+     [
+      "new_axis",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "#0"
+    ],
+    "nout": 1,
+    "op": "ConcatFromSequence"
+   },
+   {
+    "attrs": [
+     [
+      "keepdims",
+      "int",
+      0
+     ]
+    ],
+    "inputs": [
+     "@A0"
+    ],
+    "nout": 1,
+    "op": "ReduceSum"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#2",
+     "K0"
+    ],
+    "nout": 1,
+    "op": "Mul"
+   },
+   {
+    "attrs": [],
+    "inputs": [
+     "#1",
+     "#3"
+    ],
+    "nout": 1,
+    "op": "Add"
+   }
+  ]
+ }
+}
