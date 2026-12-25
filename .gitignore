@@ -3,7 +3,6 @@ target/
 **/build/
 **/out/
 samples/out/
-src/gen/
 **/cppbuild/**
 downloads/
 *.class
